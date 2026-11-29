@@ -1,7 +1,7 @@
 pkgbase = myhome
 	pkgdesc = My cli utils
 	pkgver = 0.5
-	pkgrel = 4
+	pkgrel = 5
 	url = https://github.com/user827/dotfiles.git
 	install = myhome.install
 	arch = any
@@ -40,6 +40,7 @@ pkgbase = myhome
 	depends = wayland
 	depends = xorg-xwayland
 	depends = gnome-ssh-askpass4-git
+	depends = xaskpass
 	depends = wl-clipboard
 	depends = fwupd
 	depends = bluez-utils
@@ -68,6 +69,10 @@ pkgbase = myhome
 	optdepends = dmenu
 	optdepends = wmctrl
 	optdepends = sway
+	optdepends = fuse-zip
+	optdepends = gpu-screen-recorder
+	optdepends = lsof
+	optdepends = bc
 	optdepends = neovim-remote
 	optdepends = xwinwrap-git
 

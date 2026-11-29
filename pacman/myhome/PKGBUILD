@@ -2,7 +2,7 @@
 
 pkgname=myhome
 pkgver=0.5
-pkgrel=4
+pkgrel=5
 pkgdesc='My cli utils'
 url="https://github.com/user827/dotfiles.git"
 arch=('any')
@@ -40,6 +40,9 @@ depends=(
   gdm gnome-shell-extension-appindicator
   pipewire-audio pipewire-pulse pipewire-alsa
   wayland xorg-xwayland gnome-ssh-askpass4-git
+  # SUDO_ASKPASS and SSH_ASKPASS in environment.d and xinitrc; not in the
+  # official repositories
+  xaskpass
   wl-clipboard fwupd bluez-utils
   firefox
   libnotify
@@ -63,6 +66,12 @@ optdepends=(
   # dmenu_altt
   dmenu wmctrl
   sway
+  # fusexiv
+  fuse-zip
+  # sc and sclive
+  gpu-screen-recorder
+  # checklimits.sh
+  lsof bc
   # AUR: unityvim and mywallmovie
   neovim-remote xwinwrap-git
 )
