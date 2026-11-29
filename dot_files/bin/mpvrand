@@ -271,16 +271,24 @@ class Fd():
             else:
                 self.files.append(ent)
 
-        env = os.environ.copy()
-        env['LC_ALL'] = 'C'
-        self.sub = subprocess.Popen(['fd', '--type', 'f', '--print0', '.+\\.('+VIDS+')$', '--', *dirs],
-                             stdout=subprocess.PIPE,
-                             env=env)
+        if dirs:
+            env = os.environ.copy()
+            env['LC_ALL'] = 'C'
+            self.sub = subprocess.Popen(['fd', '--type', 'f', '--print0', '.+\\.('+VIDS+')$', '--', *dirs],
+                                 stdout=subprocess.PIPE,
+                                 env=env)
+            self.out = self.sub.stdout.fileno()
+        else:
+            # Only files were given. Without a directory fd would search the
+            # current one, so use a pipe that is at eof instead.
+            self.sub = None
+            self.out, w = os.pipe()
+            os.close(w)
 
-        os.set_blocking(self.sub.stdout.fileno(), False)
+        os.set_blocking(self.out, False)
 
         self.buf = BufferedInput(
-                lambda n: os.read(self.sub.stdout.fileno(),n), b'\0', 4096)
+                lambda n: os.read(self.out, n), b'\0', 4096)
 
     def eof(self):
         return not self.files and self.buf.eof
@@ -300,7 +308,7 @@ class Fd():
                 path = self.buf.readline()
 
     def fileno(self):
-        return self.sub.stdout.fileno()
+        return self.out
 
     def terminate(self):
         debug('terminate fd')
@@ -311,6 +319,9 @@ class Fd():
         if self.sub is not None:
             debug('wait fd')
             self.sub.wait()
+        elif self.out is not None:
+            os.close(self.out)
+            self.out = None
 
 
 class BufferedInput():
