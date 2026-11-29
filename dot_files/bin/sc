@@ -19,4 +19,4 @@ if ! pactl list short sinks | grep "$si"; then
   pactl load-module module-null-sink media.class=Audio/Sink sink_name="$si" channel_map=stereo
 fi
 echo "using sink $si"
-exec gpu-screen-recorder -w "$1" -f 60 -a my-sink.monitor -k hevc -q ultra -ab 160kbps -o ~/Videos/"video_$(date +"%F %T")".mkv
+exec gpu-screen-recorder -w "$1" -f 60 -a "$si".monitor -k hevc -q ultra -ab 160kbps -o ~/Videos/"video_$(date +"%F %T")".mkv
