@@ -2,12 +2,26 @@
 set -eu
 
 [ -f ~/.firefox_video ] && read -r profile < ~/.firefox_video || profile=default
+
+# newer Firefox keeps the profiles in the XDG config directory, older in ~/.mozilla
+places=
+for dir in "${XDG_CONFIG_HOME:-$HOME/.config}"/mozilla/firefox ~/.mozilla/firefox; do
+  for f in "$dir"/*."$profile"/places.sqlite; do
+    if [ -f "$f" ]; then
+      places=$f
+      break 2
+    fi
+  done
+done
+if [ -z "$places" ]; then
+  echo "no firefox profile named *.$profile found" >&2
+  exit 1
+fi
+
 tmp=$(mktemp -d)
+cp "$places" "$tmp"/places.sqlite
 
-places=$tmp/places.sqlite
-cp ~/.mozilla/firefox/*."$profile"/places.sqlite "$places"
-
-last_url=$(sqlite3 "$places" 'select a.url from moz_places a, moz_historyvisits b where a.id=b.place_id ORDER BY b.visit_date DESC LIMIT 1')
+last_url=$(sqlite3 "$tmp"/places.sqlite 'select a.url from moz_places a, moz_historyvisits b where a.id=b.place_id ORDER BY b.visit_date DESC LIMIT 1')
 rm -rf "$tmp"
 #exec youm "$last_url"
 exec mpv "$last_url"
