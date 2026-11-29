@@ -28,7 +28,7 @@ locker() {
   get_spec_from_pid "$pid"
   if [ -z "$_RET" ]; then
     if [ -n "${XSS_SLEEP_LOCK_FD:-}" ]; then
-      exec "$XSS_SLEEP_LOCK_FD"<&-
+      exec {XSS_SLEEP_LOCK_FD}<&-
     fi
   fi
   wait "$pid" || return $?
