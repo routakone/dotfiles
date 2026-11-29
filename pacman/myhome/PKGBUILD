@@ -39,7 +39,7 @@ depends=(
 
   gdm gnome-shell-extension-appindicator
   pipewire-audio pipewire-pulse pipewire-alsa
-  wayland xorg-xwayland gnome-ssh-askpass4-git
+  wayland xorg-xwayland
   # SUDO_ASKPASS and SSH_ASKPASS in environment.d and xinitrc; not in the
   # official repositories
   xaskpass

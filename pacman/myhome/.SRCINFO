@@ -39,7 +39,6 @@ pkgbase = myhome
 	depends = pipewire-alsa
 	depends = wayland
 	depends = xorg-xwayland
-	depends = gnome-ssh-askpass4-git
 	depends = xaskpass
 	depends = wl-clipboard
 	depends = fwupd
