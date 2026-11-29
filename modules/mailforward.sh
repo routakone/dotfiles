@@ -10,6 +10,10 @@ install_module() {
   local admin="$mail_admin_user"
 
   if [ "$USER" = "$admin" ]; then
+    if [ -z "${mail_listeners:-}" ]; then
+      log error "mail_listeners is not set in options"
+      return 1
+    fi
     prepare_gen "$confpath/forward.admin" "$L_HOME/.forward" 644 \
       -e "s,@home@,$HOME,g" \
       -e "s,@user@,$USER,g" \
