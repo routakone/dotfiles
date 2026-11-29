@@ -7,3 +7,5 @@ rusty-tags.vi
 gutentags
 *.nfs*
 .xo-config.json
+
+**/.claude/settings.local.json
