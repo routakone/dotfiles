@@ -189,6 +189,13 @@ load_hooks() {
     # won't run and it will otherwise linger.
     __WINCENT[LAST_COMMAND]="<unset>"
 
+    if [[ $PWD != $__WINCENT[VCS_PWD] ]]; then
+      # First prompt, or the directory changed by whatever means.
+      __WINCENT[VCS_PWD]=$PWD
+      vcs_info
+      return
+    fi
+
     # Check first word; via:
     # http://tim.vanwerkhoven.org/post/2012/10/28/ZSH/Bash-string-manipulation
     case "$LAST[(w)1]" in
