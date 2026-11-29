@@ -1,2 +1,6 @@
 [build]
 target-dir = "builds/rust"
+
+[registry]
+# The token of crates.io is kept in the keyring and not in credentials.toml.
+global-credential-providers = ["cargo:libsecret"]
