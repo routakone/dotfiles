@@ -11,8 +11,8 @@ fi
 # only opengl-hq + display resample rpevents tearing
 # set -- mpv --vo=opengl --heartbeat-cmd="" --really-quiet --cursor-autohide=no \
   # cwinwrap is required even if not painting to overlay
-set -- xwinwrap -ov -fs -- mpv --vo=opengl --really-quiet  --cursor-autohide=no \
-  --no-config --profile=opengl-hq --video-sync=display-resample \
+set -- xwinwrap -ov -fs -- mpv --vo=gpu --really-quiet  --cursor-autohide=no \
+  --no-config --profile=high-quality --video-sync=display-resample \
   --no-stop-screensaver --no-audio --no-input-terminal --no-osc --input-ipc-server="$socket" \
   --input-conf=/dev/null --no-input-default-bindings --loop=inf --wid WID
 while read -r arg; do
