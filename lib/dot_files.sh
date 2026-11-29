@@ -76,6 +76,8 @@ do
     if [ -d "$conffile" ] && [ ! -h "$conffile" ] && [ "$islinkdir" = 0 ]; then
       if [ -h "$installpath" ]; then
 	echo -n "Remove link: $installpath? [y/N]: "
+        # BATCH replaces without asking, like Lln does
+        ans=y
         [ -n "${BATCH:-}" ] || read -r ans <&3
 	[ "$ans" != y ] && echo skipping "$installpath" && continue
 	rm "$installpath"
