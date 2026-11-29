@@ -16,13 +16,14 @@ if [ -f /usr/share/fzf/completion.zsh ]; then
   source /usr/share/fzf/completion.zsh
 fi
 
+# $1 is the directory to list, not a search pattern
 _fzf_compgen_path() {
-  fd --hidden "$1"
+  fd --hidden . "$1"
 }
 
 # Use fd to generate the list for directory completion
 _fzf_compgen_dir() {
-  fd --type d "$1"
+  fd --type d . "$1"
 }
 
 FZF_ALT_C_OPTS="--preview='test -n \"{}\" && ls {}'"
