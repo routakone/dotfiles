@@ -14,9 +14,11 @@ if [ -n "${SSH_CONNECTION:-}" ]; then
   fi
 fi
 
-if [[ $TERM == *-256color || $TERM == *-kitty ]] && [[ -z $TMUX ]] && [[ -z $STY ]]; then
-  eval $(dircolors -b)
+# In every terminal: alacritty, and a tmux started outside a shell, would
+# otherwise be left without LS_COLORS, which also colours the completion lists.
+eval $(dircolors -b)
 
+if [[ $TERM == *-256color || $TERM == *-kitty ]] && [[ -z $TMUX ]] && [[ -z $STY ]]; then
   echo "Setting solarized dark base16 256colors"
   source $HOME/.zsh/data/base16-shell/scripts/base16-solarized-dark.sh
 fi
