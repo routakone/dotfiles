@@ -18,7 +18,8 @@ install_module() {
     *'Noto Color Emoji'*)
       ;;
     *)
-      if command -v pacman > /dev/null; then
+      # pacman asks for confirmation, so not in an unattended run
+      if [ -z "${BATCH:-}" ] && command -v pacman > /dev/null; then
         sudo pacman -S noto-fonts-emoji
       else
         log warn 'Terminal font Noto Font Emoji is missing'
