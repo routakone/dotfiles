@@ -58,7 +58,10 @@ move() {
     fi
   fi
   rsync -Pha --remove-source-files $src $dst
-  [ -d $src ] && rmdir $src/**/*(od) $src
+  # N: a directory without subdirectories must not stop at "no matches found"
+  if [ -d $src ]; then
+    rmdir $src/**/*(N/od) $src
+  fi
 }
 
 
