@@ -15,7 +15,7 @@ while true; do
 
   if [ ${#ifaces[@]} = 1 ]; then
     if [ $banner_printed = 0 ]; then
-      echo "Listening $1..."
+      echo "Listening ${ifaces[0]}..."
       banner_printed=1
     fi
   else
