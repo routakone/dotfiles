@@ -167,7 +167,9 @@ load_hooks() {
     emulate -L zsh
     # Only in response to a user-initiated `cd`, not indirectly (eg. via another
     # function).
-    if [ "$ZSH_EVAL_CONTEXT" = "toplevel:shfunc" ]; then
+    # cd is a function (aliases.zsh), which adds one more shfunc level.
+    if [[ $ZSH_EVAL_CONTEXT == toplevel:shfunc ||
+          ( $ZSH_EVAL_CONTEXT == toplevel:shfunc:shfunc && $funcstack[2] == cd ) ]]; then
       ls -a
     fi
   }
