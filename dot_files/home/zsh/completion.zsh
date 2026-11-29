@@ -148,9 +148,6 @@ zstyle ':completion:*:hosts' hosts $hosts
 # TODO: so, why is this here?
 #  zstyle '*' hosts $hosts
 
-# see upgrade function in this file
-compdef _hosts upgrade
-
 # Completion part2 {{{{
 #always list the full name of a pid
 #TODO don't select te same twice when using tab
