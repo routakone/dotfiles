@@ -1,5 +1,5 @@
 _profile_source() {
-  local f envdir="${XDG_CONFIG_DIR:-$HOME/.config/environment.d/}"
+  local f envdir="${XDG_CONFIG_HOME:-$HOME/.config}/environment.d"
   for f in "$envdir"/*.conf; do
     set -a
     source "$f"
