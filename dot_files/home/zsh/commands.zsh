@@ -1,6 +1,5 @@
 autoload -Uz zargs
 compdef _precommand rg
-compdef _precommand nse
 compdef _precommand an
 
 zman() {
@@ -111,7 +110,7 @@ load_hooks() {
     # Skip ENV=settings, sudo, ssh; show first distinctive word of command;
     # mostly stolen from:
     #   https://github.com/robbyrussell/oh-my-zsh/blob/master/lib/termsupport.zsh
-    local TRIMMED="${2[(wr)^(*=*|mosh|ssh|sudo|an|nse|-*)]}"
+    local TRIMMED="${2[(wr)^(*=*|mosh|ssh|sudo|an|-*)]}"
     # Show $PWD (for context) followed by the running command.
     -set-tab-and-window-title "$(basename $PWD) > $TRIMMED"
   }
