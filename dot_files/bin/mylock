@@ -1,7 +1,6 @@
 #!/bin/bash
 set -eu
 
-. /usr/lib/shlib/utils.sh
 . /usr/lib/shlib/logs2.sh
 
 #saver=saver_mpv_play
@@ -24,12 +23,12 @@ locker() {
   XSECURELOCK_PASSWORD_PROMPT=time_hex XSECURELOCK_DEBUG_WINDOW_INFO=1 XSECURELOCK_FORCE_GRAB=1 XSECURELOCK_AUTH_TIMEOUT=30 XSECURELOCK_WANT_FIRST_KEYPRESS=1 XSECURELOCK_SAVER="$saver" xsecurelock &
   local pid=$!
   #xset s on
-  sleep 5
-  get_spec_from_pid "$pid"
-  if [ -z "$_RET" ]; then
-    if [ -n "${XSS_SLEEP_LOCK_FD:-}" ]; then
-      exec {XSS_SLEEP_LOCK_FD}<&-
-    fi
+  # xsecurelock has its own copy of the sleep lock and closes it once the
+  # screen is locked. Keeping ours open would delay every suspend until logind
+  # gives up waiting (InhibitDelayMaxSec).
+  if [ -n "${XSS_SLEEP_LOCK_FD:-}" ]; then
+    exec {XSS_SLEEP_LOCK_FD}<&-
+    unset XSS_SLEEP_LOCK_FD
   fi
   wait "$pid" || return $?
 }
