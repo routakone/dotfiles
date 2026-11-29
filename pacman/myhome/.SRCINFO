@@ -1,7 +1,7 @@
 pkgbase = myhome
 	pkgdesc = My cli utils
 	pkgver = 0.5
-	pkgrel = 3
+	pkgrel = 4
 	url = https://github.com/user827/dotfiles.git
 	install = myhome.install
 	arch = any
@@ -63,5 +63,12 @@ pkgbase = myhome
 	optdepends = xorg-xinit
 	optdepends = xss-lock
 	optdepends = xsecurelock
+	optdepends = imagemagick
+	optdepends = xclip
+	optdepends = dmenu
+	optdepends = wmctrl
+	optdepends = sway
+	optdepends = neovim-remote
+	optdepends = xwinwrap-git
 
 pkgname = myhome

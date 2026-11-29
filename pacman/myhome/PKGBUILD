@@ -2,7 +2,7 @@
 
 pkgname=myhome
 pkgver=0.5
-pkgrel=3
+pkgrel=4
 pkgdesc='My cli utils'
 url="https://github.com/user827/dotfiles.git"
 arch=('any')
@@ -58,6 +58,13 @@ optdepends=(
   xdotool
   xorg-server xorg-xinit
   xss-lock xsecurelock
+  # screenshot, bound to Print in awesome
+  imagemagick xclip
+  # dmenu_altt
+  dmenu wmctrl
+  sway
+  # AUR: unityvim and mywallmovie
+  neovim-remote xwinwrap-git
 )
 install=$pkgname.install
 
