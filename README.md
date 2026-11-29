@@ -23,10 +23,13 @@ git pull --verify-signatures
 git clone https://github.com/user827/vimfiles vim
 ./install.sh
 ./init.sh
+vim/install.sh
+vim/init.sh
 ```
 
 The `vim` checkout is required: `lib/install.sh` and `remove_submodule.sh` are
-symlinks into it.
+symlinks into it. `vim/init.sh` also builds blink.cmp and installs the
+treesitter parsers, so it needs cargo and network access.
 
 - For unattended installation, export `BATCH` with a value.
 
@@ -45,10 +48,6 @@ overwrite existing files without asking.
 ```
 gnome-extensions enable appindicatorsupport@rgcjonas.gmail.com
 ```
-
-## For vim
-- for blink.nvim: an cargo build --release --target-dir target
-- for treesitter: :lua require'nvim-treesitter'.install { 'vim', 'regex', 'lua', 'bash', 'markdown', 'markdown_inline' }
 
 # TODO
 
