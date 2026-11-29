@@ -178,10 +178,16 @@ class FdLatest():
     def __init__(self, paths, reverse):
         self.regex = re.compile('.+\\.('+VIDS+')$', re.I)
         ents = []
+        # files given on the command line are played whatever their name is
+        self.given = set()
         if len(paths) == 0:
             paths.append('.')
         for p in paths:
             try:
+                if not os.path.isdir(p):
+                    ents.append((p, os.path.getctime(p)))
+                    self.given.add(p)
+                    continue
                 for e in os.listdir(p):
                     e = p + '/' + e
                     try:
@@ -224,7 +230,7 @@ class FdLatest():
                 if os.path.isdir(ent):
                     self.fd = Fd([ent])
                 else:
-                    if self.regex.match(ent):
+                    if ent in self.given or self.regex.match(ent):
                         break
                     else:
                         continue
