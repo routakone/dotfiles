@@ -13,8 +13,6 @@ set -eu
 # original resolution:
 # https://www.reddit.com/r/firefox/comments/1dtt4ea/i_want_to_set_the_resolution_of_firefoxs/
 
-. ~/.config/screencap.conf
-
 si=my-sink
 if ! pactl list short sinks | grep "$si"; then
   echo loading sink
