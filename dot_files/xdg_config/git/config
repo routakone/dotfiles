@@ -118,7 +118,7 @@
 	# compensate for brain damage caused by using Mercurial
 	up = checkout
 
-	wc = whatchanged
+	wc = log --raw --no-merges
 
 	# similar to whatchanged, but gives a dir-level overview:
 	# usage: git wd [diff-against=HEAD] [max-depth=4]
