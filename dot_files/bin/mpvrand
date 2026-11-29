@@ -465,7 +465,7 @@ class Transfer:
                     self.responses += 1
                     if data['error'] != 'success':
                         raise RuntimeError(
-                                "json command failed with: " + data.error)
+                                "json command failed with: " + data['error'])
             self.mpv_in_partial = b''
         except BlockingIOError:
             debug('mpv read would block')
