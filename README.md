@@ -49,3 +49,12 @@ gnome-extensions enable appindicatorsupport@rgcjonas.gmail.com
 ## For vim
 - for blink.nvim: an cargo build --release --target-dir target
 - for treesitter: :lua require'nvim-treesitter'.install { 'vim', 'regex', 'lua', 'bash', 'markdown', 'markdown_inline' }
+
+# TODO
+
+- shlib: `waitpid` in `/usr/lib/shlib/utils.sh`, used by `myx` and `mystartx`,
+  mishandles a `wait` that a trapped signal interrupts. The retry is
+  `wait "$pid" || _RET=$?`, so when the child then exits with 0, `_RET` keeps
+  the interrupted value (128 or more). Under `sh` the next round returns 127 and
+  logs an error; under `bash` the loop never ends and floods the journal with
+  "wait returned 138". Reset `_RET` to 0 before each retry.
