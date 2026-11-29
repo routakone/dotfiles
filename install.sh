@@ -3,11 +3,6 @@ set -eu
 
 cd "$(dirname "$0")"
 
-verify=--verify-signatures
-if [ "${1-}" = --force ]; then
-  verify=
-  shift
-fi
 case "${1-}" in
   checkout)
     echo "checking out submodules"

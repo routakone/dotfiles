@@ -34,7 +34,8 @@ symlinks into it.
 
 # Update
 
-Run `updatedots`.
+Run `updatedots`. Use `--no-verify` to skip the signature check and `--force` to
+overwrite existing files without asking.
 
 # Manual setup
 

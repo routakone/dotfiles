@@ -1,17 +1,20 @@
 #!/bin/bash
 set -eu
 
+# --no-verify skips the signature check of the pulled commits. The remaining
+# arguments go to the init scripts, e.g. --force to overwrite without asking.
 verify=--verify-signatures
-if [ "${1-}" = --force ]; then
+if [ "${1-}" = --no-verify ]; then
   verify=
+  shift
 fi
 
 # --rebase ignores --verify signatures so turn back into merging
 cd ~/dotfiles
 git pull $verify
-./install.sh "$@"
+./install.sh
 ./init.sh "$@"
 
 git -C vim pull $verify
-vim/install.sh "$@"
+vim/install.sh
 vim/init.sh "$@"
