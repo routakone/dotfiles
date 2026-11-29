@@ -50,11 +50,6 @@ end
 -- }}}
 
 -- {{{ Variable definitions
-local function inspect(t)
-  for k,_ in pairs(t) do
-    print(k)
-  end
-end
 -- local myconfdir = gears.filesystem.get_configuration_dir()
 local myhome = os.getenv("HOME")
 
