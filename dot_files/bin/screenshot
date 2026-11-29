@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
-uid=$(id -u)
-tmpdir=/tmp/$uid.screenshot
+# not /tmp: a predictable name there can be pre-created by another user
+tmpdir=$XDG_RUNTIME_DIR/screenshot
 mkdir -pm0700 "$tmpdir" || true
 d=$(date +%F)
 count=$(find "$tmpdir" -maxdepth 1 -type f -name '*.png' -printf x | wc -c)
