@@ -3,7 +3,8 @@ set -eu
 
 trap 'echo "got sigint"; exit 0' INT
 
-if [ -z "${is_sleep_inhibited:-}" ]; then
+# like the yt-dlp wrapper: gnome-session-inhibit only works in a GNOME session
+if [ -z "${is_sleep_inhibited:-}" ] && [ "${DESKTOP_SESSION:-}" = gnome ]; then
   export is_sleep_inhibited=1
   exec gnome-session-inhibit --app-id yt-dlp-retry --reason dling --inhibit suspend "$0" "$@"
 fi
