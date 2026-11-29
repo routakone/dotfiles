@@ -184,7 +184,11 @@ class FdLatest():
             try:
                 for e in os.listdir(p):
                     e = p + '/' + e
-                    ents.append((e, os.path.getctime(e)))
+                    try:
+                        ents.append((e, os.path.getctime(e)))
+                    except FileNotFoundError as err:
+                        # e.g. a dangling symlink
+                        error(err)
             except FileNotFoundError as e:
                 error(e)
 
