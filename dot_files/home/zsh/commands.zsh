@@ -93,14 +93,8 @@ load_hooks() {
         msg=zsh
       fi
     fi
-    #if [ -n "$TMUX" ]; then
-      # Inside tmux, just show the last command: tmux will prefix it with the
-      # session name (for context).
-      -set-tab-and-window-title "$msg"
-    #else
-      # Outside tmux, show $PWD (for context) followed by the last command.
-      -set-tab-and-window-title "$(basename $PWD) > $msg"
-    #fi
+    # Show $PWD (for context) followed by the last command.
+    -set-tab-and-window-title "$(basename $PWD) > $msg"
   }
   add-zsh-hook precmd -update-window-title-precmd
 
@@ -115,14 +109,8 @@ load_hooks() {
     # mostly stolen from:
     #   https://github.com/robbyrussell/oh-my-zsh/blob/master/lib/termsupport.zsh
     local TRIMMED="${2[(wr)^(*=*|mosh|ssh|sudo|an|nse|-*)]}"
-    #if [ -n "$TMUX" ]; then
-      # Inside tmux, show the running command: tmux will prefix it with the
-      # session name (for context).
-      -set-tab-and-window-title "$TRIMMED"
-    #else
-      # Outside tmux, show $PWD (for context) followed by the running command.
-      -set-tab-and-window-title "$(basename $PWD) > $TRIMMED"
-    #fi
+    # Show $PWD (for context) followed by the running command.
+    -set-tab-and-window-title "$(basename $PWD) > $TRIMMED"
   }
   add-zsh-hook preexec -update-window-title-preexec
 
