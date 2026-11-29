@@ -23,9 +23,6 @@ else
   out=$d-$i.mkv
 fi
 
-echo "saving to $PWD/$out"
-
-
 while [ -e "$out" ]; do
   i=$((i + 1))
   if [ $# -ge 1 ]; then
@@ -34,6 +31,8 @@ while [ -e "$out" ]; do
     out=$d-$i.mkv
   fi
 done
+
+echo "saving to $PWD/$out"
 
 [ $# -eq 0 ] || shift
 
