@@ -1,13 +1,13 @@
 #!/bin/sh
 
 install_module() {
-  local "confpath=$modbase/mailforward" uid admin
+  local "confpath=$modbase/mailforward" admin
   if [ "${skip_mailforward:-}" = 1 ]; then
     warn skipping
     return 0
   fi
 
-  local admin="$mail_admin_user"
+  admin=$mail_admin_user
 
   if [ "$USER" = "$admin" ]; then
     if [ -z "${mail_listeners:-}" ]; then
