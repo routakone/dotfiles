@@ -11,5 +11,3 @@ shift
 #MANPAGER="nvim -c 'Man!' -c 'Mk $search'" man "$@"
 MANPAGER="nvim -c 'Man!' -c '/^     \(\|  \)$search\\>'" man "$@"
 #MANPAGER="$HOME/bin/manpager $search" man "$@"
-
-cman "$@"
