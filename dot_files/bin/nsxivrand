@@ -33,7 +33,7 @@ findem() {
     '.+\.(jpe?g|png|bmp|gif|tiff|avif)$'
 }
 
-what='jpe?g|png|bmp|gif|tiff|avif'
+what='jpe?g|png|bmp|gif|tiff|avif|webp'
 
 sort_created() {
   sort -zk 1nr
