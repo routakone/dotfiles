@@ -58,7 +58,7 @@ setopt hash_list_all
 # not just at the end
 setopt completeinword
 
-# Don't send SIGHUP to background processes when the shell exits.
+# Send SIGHUP to background processes when the shell exits.
 unsetopt nohup
 
 # make cd push the old directory onto the directory stack.
