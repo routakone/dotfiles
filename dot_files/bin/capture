@@ -35,7 +35,7 @@ while [ -e "$out" ]; do
   fi
 done
 
-shift
+[ $# -eq 0 ] || shift
 
 # For sync https://superuser.com/questions/1584945/ffmpeg-audio-start-time-way-off
 #btime_=$(grep btime /proc/stat | awk '{print $2}')
