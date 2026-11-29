@@ -34,7 +34,7 @@ msg "Linking dots"
 for f in "$L_GIT_ROOT"/dots/*; do Lln "$f" "$L_HOME/.${f##*/}"; done
 #for e in "$L_GIT_ROOT"/xdg_config/*; do Lln "$e" "$L_XDG_CONFIG/.${e##*/}"; done
 
-sh "$L_LIB_PATH"/dot_files.sh "$@" "$L_GIT_ROOT"/dot_files
+bash "$L_LIB_PATH"/dot_files.sh "$@" "$L_GIT_ROOT"/dot_files
 
 #msg "Cleaning up previously generated files"
 for dir in bin home home_nodot xdg_config xdg_data; do
