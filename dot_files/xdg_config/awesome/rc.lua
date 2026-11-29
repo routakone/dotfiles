@@ -791,7 +791,8 @@ end)
 
 naughty.config.notify_callback = function(args)
   local soundfile
-  local volume
+  -- also for a sound-file hint on a notification without a preset below
+  local volume = 30000
   if args.preset and args.preset.presetname == 'normal' then
     soundfile = '/usr/share/sounds/freedesktop/stereo/message.oga'
     volume=30000
