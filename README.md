@@ -20,9 +20,13 @@ Then trust and sign the key or just trust it ultimately. Afterwards:
 
 ```
 git pull --verify-signatures
+git clone https://github.com/user827/vimfiles vim
 ./install.sh
 ./init.sh
 ```
+
+The `vim` checkout is required: `lib/install.sh` and `remove_submodule.sh` are
+symlinks into it.
 
 - For unattended installation, export `BATCH` with a value.
 
