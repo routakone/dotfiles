@@ -2,7 +2,7 @@
 Name=NeovimWithTerminal
 GenericName=Text Editor
 Comment=Edit text files
-TryExec=alacritty -e nvim
+TryExec=alacritty
 Exec=alacritty -e nvim %F
 Terminal=false
 Type=Application
