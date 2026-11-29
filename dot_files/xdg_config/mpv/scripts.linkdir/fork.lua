@@ -45,7 +45,7 @@ local function fork_mpv(pos)
   end
   pos = mp.get_property_number("playlist-pos", 0) + pos
   local t = {
-    args = { 'mpv','--really-quiet', '--no-input-terminal', '--playlist', list, '--playlist-start', pos, '--script-opts=fork-rmlist=' .. list },
+    args = { 'mpv','--really-quiet', '--no-input-terminal', '--playlist=' .. list, '--playlist-start=' .. pos, '--script-opts=fork-rmlist=' .. list },
     -- args = { 'sh', '-c', 'mpv --really-quiet --no-input-terminal --playlist=' .. list .. ' --playlist-start=2 --script-opts=fork-rmlist=' .. list ..' 2>&1 | logger' },
     --args = { 'sh','-c', 'trap "logger hup" HUP; sleep 1; logger hello' },
     -- args = { 'sh', '-c', 'mpv --no-input-terminal --playlist ' .. list ..' 2>&1 | logger' },
