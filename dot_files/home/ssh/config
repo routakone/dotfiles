@@ -1,3 +1,7 @@
+# Host specific settings first: ssh uses the first value it finds, so anything
+# set under "Host *" below could not be overridden from an included file.
+Include ~/.ssh.d/*
+
 Host *
   VisualHostKey yes
 
@@ -8,5 +12,3 @@ Host *
   ForwardAgent=no
 
   IdentitiesOnly yes
-
-Include ~/.ssh.d/*
