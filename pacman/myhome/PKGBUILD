@@ -2,7 +2,7 @@
 
 pkgname=myhome
 pkgver=0.5
-pkgrel=2
+pkgrel=3
 pkgdesc='My cli utils'
 url="https://github.com/user827/dotfiles.git"
 arch=('any')
@@ -34,7 +34,8 @@ depends=(
   libvoikko
   voikko-fi
 
-  kitty
+  # alacritty: terminal of terminalnvim.desktop, sway and awesome
+  kitty alacritty
 
   gdm gnome-shell-extension-appindicator
   pipewire-audio pipewire-pulse pipewire-alsa
@@ -42,7 +43,8 @@ depends=(
   wl-clipboard fwupd bluez-utils
   firefox
   libnotify
-  mpv
+  # python-pyinotify: mpvrand
+  mpv python-pyinotify
   noto-fonts noto-fonts-emoji otf-ipafont
   nsxiv
   sound-theme-freedesktop
