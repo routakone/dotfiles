@@ -21,9 +21,9 @@ _findlatest() {
 
 exec 3<&0
 _findlatest "$@" | while read -r -d $'\0' d; do
-  countpics=$(fd "\\.$PICS\$" "$d" | head -10 | wc -l)
+  countpics=$(fd "\\.($PICS)\$" "$d" | head -10 | wc -l)
   if [ "$countpics" = 10 ]; then
-    countvids=$(fd "\\.$VIDS\$" "$d" | head -10 | wc -l)
+    countvids=$(fd "\\.($VIDS)\$" "$d" | head -10 | wc -l)
     if [ "$countvids" = 10 ]; then
       continue
     fi
