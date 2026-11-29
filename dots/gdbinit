@@ -2,4 +2,5 @@ source ~/.gdbinit-gef.py
 #set confirm on
 #set print pretty on
 #set prompt \033[32mgdb % \033[0m
-source ~/.gdbinit.local
+# optional host-specific settings
+python import os; os.path.exists(os.path.expanduser('~/.gdbinit.local')) and gdb.execute('source ~/.gdbinit.local')
