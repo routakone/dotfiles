@@ -7,7 +7,6 @@ x-scheme-handler/https=chromium.desktop
 image/jpeg=nsxiv.desktop
 image/png=nsxiv.desktop
 image/tiff=nsxiv.desktop
-image/tiff=nsxiv.desktop
 application/x-bittorrent=tormv.desktop
 x-scheme-handler/magnet=tormv-magnet.desktop
 x-scheme-handler/chrome=firefox.desktop
