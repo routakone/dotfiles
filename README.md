@@ -20,7 +20,7 @@ Then trust and sign the key or just trust it ultimately. Afterwards:
 
 ```
 git pull --verify-signatures
-git clone https://github.com/user827/vimfiles vim
+git clone https://github.com/routakone/vimfiles vim
 ./install.sh
 ./init.sh
 vim/install.sh
