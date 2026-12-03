@@ -1,0 +1,29 @@
+#!/bin/sh
+# Point the GitHub remotes of local clones at the renamed account.
+# usage: rename-remotes [-n] [dir...]     -n only shows what would change
+set -eu
+old=user827
+new=routakone
+
+dry=
+if [ "${1-}" = -n ]; then
+  dry=1
+  shift
+fi
+[ $# -gt 0 ] || set -- .
+
+find "$@" -name .git -prune -print | while IFS= read -r gitdir; do
+repo=$(dirname "$gitdir")
+git -C "$repo" config --local --get-regexp \
+  '^(remote\..*\.(url|pushurl)|submodule\..*\.url)$' 2>/dev/null |
+  while read -r key url; do
+    case $url in
+      *github.com[:/]"$old"/*) ;;
+      *) continue ;;
+    esac
+    newurl=$(printf '%s\n' "$url" | sed "s|\(github\.com[:/]\)$old/|\1$new/|")
+    echo "$repo: $key"
+    echo "  $url -> $newurl"
+    [ -n "$dry" ] || git -C "$repo" config --local "$key" "$newurl"
+  done
+done
