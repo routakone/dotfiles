@@ -1,7 +1,7 @@
 pkgbase = myhome
 	pkgdesc = My cli utils
 	pkgver = 0.5
-	pkgrel = 6
+	pkgrel = 7
 	url = https://github.com/routakone/dotfiles.git
 	install = myhome.install
 	arch = any
@@ -52,6 +52,8 @@ pkgbase = myhome
 	depends = noto-fonts
 	depends = noto-fonts-emoji
 	depends = otf-ipafont
+	depends = adobe-source-code-pro-fonts
+	depends = ttf-nerd-fonts-symbols-mono
 	depends = nsxiv
 	depends = sound-theme-freedesktop
 	depends = yt-dlp
