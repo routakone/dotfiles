@@ -4,7 +4,7 @@ local mputils = require 'mp.utils'
 local m = require("libdir")
 local options = require 'mp.options'
 local o = {
-  debug = true,
+  debug = false,
   destbase = "mpv"
 }
 

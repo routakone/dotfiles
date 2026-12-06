@@ -2,7 +2,7 @@ local mp = require 'mp'
 local mputils = require 'mp.utils'
 local options = require 'mp.options'
 local o = {
-  debug = true,
+  debug = false,
   maxentries = 5000,
   rmlist = ""
 }
