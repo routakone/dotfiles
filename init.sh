@@ -52,3 +52,6 @@ case $- in
 esac
 #A way to handle overwrite policy with ln.
 bash ${debug:+-x} "$L_LIB_PATH"/dot_files.sh "$@" "$L_GIT_ROOT"/dots_gen
+
+# unset when the library of vimfiles is older than this
+[ -z "${g_failed_modules:-}" ] || error "failed modules: $g_failed_modules"
