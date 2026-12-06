@@ -39,7 +39,7 @@ zmodload -ap zsh/mapfile mapfile
 autoload -Uz zmv
 autoload -Uz zed
 
-# NOTE: must come before zsh-history-substring-search & zsh-syntax-highlighting.
+# NOTE: must come before zsh-syntax-highlighting.
 autoload -Uz select-word-style
 # do this afte zsh-syntax higihlight if you do not want to override default widgets...
 select-word-style shell
@@ -69,9 +69,6 @@ fi
 ZSH_AUTOSUGGEST_STRATEGY=(history completion)
 # drops the suggestions when for alternatives
 #ZSH_AUTOSUGGEST_BUFFER_MAX_SIZE=20
-
-#source $HOME/.zsh/zsh-history-substring-search/zsh-history-substring-search.zsh
-#HISTORY_SUBSTRING_SEARCH_ENSURE_UNIQUE=1
 
 # must be loaded last
 ZSH_HIGHLIGHT_HIGHLIGHTERS=(main brackets)

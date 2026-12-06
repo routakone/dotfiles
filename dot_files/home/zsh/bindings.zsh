@@ -38,14 +38,8 @@ FZF_ALT_C_OPTS="--preview='test -n \"{}\" && ls {}'"
 
 
 
-#bindkey '^[[A' history-substring-search-up
-#bindkey '^[[B' history-substring-search-down
-#bindkey '^P' history-substring-search-up
-#bindkey '^N' history-substring-search-down
 #bindkey "^p" history-beginning-search-backward-end
 #bindkey "^n" history-beginning-search-forward-end
-#bindkey -M vicmd 'k' history-substring-search-up
-#bindkey -M vicmd 'j' history-substring-search-down
 
 #autoload -Uz select-word-style
 # Do this before loading syntax highlighter
