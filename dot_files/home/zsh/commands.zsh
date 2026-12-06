@@ -10,13 +10,14 @@ autoload -Uz tetris
 # mess -- switch to current mess folder, creating it if needed
 # 17may2008  +chris+
 mess() {
-  DIR=~/mess/$(date +%Y/%V)
-  [[ -d $DIR ]] || {
-  mkdir -p $DIR
-  ln -sfn $DIR ~/mess/current
-  echo "Created $DIR."
-}
-cd ~/mess/current
+  # %G and not %Y: the year the week belongs to, 2026/53 on 1 Jan 2027
+  local dir=~/mess/$(date +%G/%V)
+  [[ -d $dir ]] || {
+    mkdir -p $dir
+    ln -sfn $dir ~/mess/current
+    echo "Created $dir."
+  }
+  cd ~/mess/current
 }
 hash -d mess=~/mess/current
 
