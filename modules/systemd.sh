@@ -30,8 +30,7 @@ install_module() {
         [ -d "$dstdir" ] || mkdir -v "$dstdir"
         Ltmp
         local tmpdst=$_RET
-        sed -e "s,@userhome@,$L_HOME,g" \
-          -e "s,@startups@,$L_XDG_CONFIG/systemd,g" \
+        sed -e "s,@startups@,$L_XDG_CONFIG/systemd,g" \
           "$f" > "$tmpdst"
         install_file "$tmpdst" "$dst"
         rm -- "$tmpdst"

@@ -4,7 +4,7 @@ set -eum
 if [ "${1:-}" = --logged ]; then
   shift
 else
-  exec systemd-cat -p err -t myx@vt"$XDG_VTNR" --level-prefix=yes sh "$0" --logged "$@" || ret=$?
+  exec systemd-cat -p err -t myx@vt"$XDG_VTNR" --level-prefix=yes sh "$0" --logged "$@"
 fi
 
 . /usr/lib/shlib/logs3.sh

@@ -1,8 +1,7 @@
 [commit]
-        gpgSign = true
+	gpgSign = true
 
 [core]
-	# todo assumes home
 	excludesfile = ~/.cvsignore
 
 [pull]
@@ -12,7 +11,6 @@
 	submodulesummary = true
 
 [submodule]
-	# Added in Git 2.9.0.
 	fetchJobs = 4
 
 [merge]
@@ -31,24 +29,9 @@
 [grep]
 	lineNumber = true
 
-	# Requires PCRE support; ie: `brew install git --with-pcre` (on macOS).
-        #patternType = perl
-
 [diff]
 	tool = nvimdiff
 	algorithm = histogram
-
-[difftool]
-        #prompt = false
-
-# I still want my highlight though...
-#[pager]
-        #diff = ~/bin/menos --pattern='^(commit|diff)'
-        #log = ~/bin/menos --pattern='^(commit|diff)'
-        #show = ~/bin/menos --pattern='^(commit|diff)'
-        #show-branch = true
-        #status = true
-        #whatchanged = menos --pattern='^(commit|diff)'
 
 [alias]
 	abbrev = !sh -c 'git rev-parse --short ${1-`echo HEAD`}' -
@@ -81,14 +64,11 @@
 
 	no-edit = commit --amend --no-edit
 
-	# requires Git 1.5.4 or later
 	p = add -p
 	patch = add -p
 
-	# requires Git 1.7.11.3 or later
 	reword = commit --amend --only -v --
 
-	# requires Git 1.6.2 or later
 	rollback = !sh -c 'git reset --merge HEAD~${1-1}' -
 
 	st = status
@@ -106,10 +86,6 @@
 [init]
 	defaultBranch = main
 
-#[diff "lfs"]
-        #textconv = cat
-
-# ignored by Git older than 1.7.10
 [include]
 	path = config.local
 

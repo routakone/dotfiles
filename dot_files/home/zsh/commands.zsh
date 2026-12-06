@@ -10,7 +10,6 @@ autoload -Uz tetris
 # mess -- switch to current mess folder, creating it if needed
 # 17may2008  +chris+
 mess() {
-  set +e
   DIR=~/mess/$(date +%Y/%V)
   [[ -d $DIR ]] || {
   mkdir -p $DIR

@@ -864,16 +864,4 @@ gears.timer {
   callback = show_reminders,
 }
 
-
--- no permission?
--- dbus.request_name('system', "org.awesomewm.MyAwful")
-
--- works:
--- dbus.add_match('system', "type='signal',interface='org.awesomewm.MyAwful',member='Notify'")
--- dbus.connect_signal("org.awesomewm.MyAwful", function (data)
---   print('hello')
---   -- works but this does not seem to be private
--- end)
--- see: /usr/share/awesome/lib/naughty/dbus.lua
-
 -- vim:set fdm=marker:

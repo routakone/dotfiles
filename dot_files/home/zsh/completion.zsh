@@ -90,7 +90,6 @@ _force_rehash() {
 
 ## correction
 # try to be smart about when to use what completer...
-# # NOTE overridded in .zshrd for working with fasd
 #BUG _oldlist should always be first, or otherwise menu complete may fail to start after a part has been added
 #Still buggy as cannot partial add to completion or it fails; add _expand too for better matches-list below
 #expand fails when trying for full word?? does work too
@@ -106,19 +105,10 @@ zstyle -e ':completion:*' completer '
         fi
     fi'
 
-# command for process lists, the local web server details and host completion
-zstyle ':completion:*:urls' local 'www' '/var/www/' 'public_html'
-
-# Some functions, like _apt and _dpkg, are very slow. We can use a cache in
-# order to speed things up
-if [[ ${GRML_COMP_CACHING:-yes} == yes ]]; then
-    GRML_COMP_CACHE_DIR=${GRML_COMP_CACHE_DIR:-$HOME/.zsh/cache}
-    if [[ ! -d ${GRML_COMP_CACHE_DIR} ]]; then
-        command mkdir -p "${GRML_COMP_CACHE_DIR}"
-    fi
-    zstyle ':completion:*' use-cache  yes
-    zstyle ':completion:*:complete:*' cache-path "${GRML_COMP_CACHE_DIR}"
-fi
+# Some completion functions are slow and can keep their results in a cache
+[[ -d $HOME/.zsh/cache ]] || command mkdir -p $HOME/.zsh/cache
+zstyle ':completion:*' use-cache  yes
+zstyle ':completion:*:complete:*' cache-path $HOME/.zsh/cache
 
 
 # host completion
