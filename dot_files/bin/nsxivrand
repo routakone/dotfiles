@@ -28,12 +28,11 @@ for a; do
   shift
 done
 
-findem() {
-  find -H "$@" -type f -regextype posix-egrep -iregex \
-    '.+\.(jpe?g|png|bmp|gif|tiff|avif)$'
-}
-
 what='jpe?g|png|bmp|gif|tiff|avif|webp'
+
+findem() {
+  find -H "$@" -type f -regextype posix-egrep -iregex ".+\\.($what)\$"
+}
 
 sort_created() {
   sort -zk 1nr
