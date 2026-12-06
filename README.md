@@ -42,6 +42,10 @@ overwrite existing files without asking.
 A setup that fails in some module still does the rest, names the failed modules
 at the end and exits with an error.
 
+After an update that removed a submodule, `./cleanup.sh` removes what git leaves
+of it: its directory, its section in `.git/config` and its clone in
+`.git/modules`. It asks about each.
+
 # Modules
 
 What linking does not cover is done by `modules/<name>.sh`: each defines
