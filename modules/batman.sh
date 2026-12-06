@@ -1,4 +1,5 @@
-#!/bin/sh
+#!/bin/bash
+# sourced by init.sh, see run_modules in lib/install.sh
 
 install_module() {
   for f in "$L_GIT_ROOT"/data/bat-extras/src/*; do

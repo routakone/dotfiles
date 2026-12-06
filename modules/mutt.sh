@@ -1,4 +1,5 @@
-#!/bin/sh
+#!/bin/bash
+# sourced by init.sh, see run_modules in lib/install.sh
 
 install_module() {
   [ -d "$L_HOME"/Mail ] || mkdir -m 700 "$L_HOME"/Mail
