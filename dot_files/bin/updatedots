@@ -1,6 +1,10 @@
 #!/bin/bash
 set -eu
 
+# Update dotfiles and vimfiles and set both up again. Does the first setup too:
+# with ~/dotfiles cloned and its options written, this clones vimfiles and goes on
+# as in an update.
+#
 # --no-verify skips the signature check of the pulled commits. The remaining
 # arguments go to the init scripts, e.g. --force to overwrite without asking.
 verify=--verify-signatures
@@ -9,22 +13,42 @@ if [ "${1-}" = --no-verify ]; then
   shift
 fi
 
-# --rebase ignores --verify signatures so turn back into merging
+# Spelled out and not left to the configuration: a rebase would not check the
+# signatures, and the checkouts are not expected to have commits of their own.
+pull() {
+  git -C "$1" pull --no-rebase --ff-only $verify
+}
+
+# init.sh fails when a module does. Neither that nor a failing install.sh may keep
+# the other checkout from updating, so the caller goes on and reports at the end.
+setup() {
+  local dir="$1"
+  shift
+  "$dir"/install.sh && "$dir"/init.sh "$@"
+}
+
 cd ~/dotfiles
-git pull $verify
-# before the dotfiles init.sh, which runs with the library of vimfiles
-git -C vim pull $verify
+pull .
+# Before the dotfiles init.sh, which runs with the library of vimfiles
+if [ -e vim ]; then
+  pull vim
+else
+  # Under another name until it is checked: left as vim, the next run would take
+  # it for a checkout to pull into, and a pull checks only what it merges.
+  rm -rf vim.unverified
+  git clone https://github.com/routakone/vimfiles vim.unverified
+  if [ -n "$verify" ] && ! git -C vim.unverified verify-commit HEAD; then
+    echo "updatedots: the head of the cloned vimfiles has no good signature" >&2
+    exit 1
+  fi
+  mv vim.unverified vim
+fi
 
-./install.sh
-# init.sh fails when a module does. That must not keep vimfiles from updating,
-# so go on and report it at the end.
 failed=
-./init.sh "$@" || failed=dotfiles
-
-vim/install.sh
-vim/init.sh "$@" || failed="${failed:+$failed }vimfiles"
+setup . "$@" || failed=dotfiles
+setup vim "$@" || failed="${failed:+$failed }vimfiles"
 
 if [ -n "$failed" ]; then
-  echo "updatedots: init.sh failed in: $failed" >&2
+  echo "updatedots: setup failed in: $failed" >&2
   exit 1
 fi
