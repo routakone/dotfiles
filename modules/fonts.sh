@@ -1,4 +1,5 @@
-#!/bin/sh
+#!/bin/bash
+# sourced by init.sh, see run_modules in lib/install.sh
 
 install_module() {
   fc_list=$(fc-list)
@@ -18,12 +19,9 @@ install_module() {
     *'Noto Color Emoji'*)
       ;;
     *)
-      # pacman asks for confirmation, so not in an unattended run
-      if [ -z "${BATCH:-}" ] && command -v pacman > /dev/null; then
-        sudo pacman -S noto-fonts-emoji
-      else
-        log warn 'Terminal font Noto Font Emoji is missing'
-      fi
+      # only tell: installing packages is the job of pacman/myhome, which
+      # depends on this one
+      warn 'Terminal font Noto Color Emoji is missing, install noto-fonts-emoji'
       ;;
   esac
 }
