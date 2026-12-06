@@ -857,11 +857,21 @@ local function show_reminders()
   end)
 end
 
+-- When awesome starts and when the day changes. A timer of a day would not do:
+-- its clock stands still while the computer sleeps, so it would go off after a
+-- day of being awake.
+local rem_last_day = nil
 gears.timer {
-  timeout = 86400,
+  timeout = 600,
   autostart = true,
   call_now = true,
-  callback = show_reminders,
+  callback = function()
+    local day = os.date('%Y-%m-%d')
+    if day ~= rem_last_day then
+      rem_last_day = day
+      show_reminders()
+    end
+  end,
 }
 
 -- vim:set fdm=marker:
