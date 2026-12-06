@@ -76,6 +76,9 @@ if [ "$myname" = nsxivrand ] ;then
     findem "$@" | sort -R | nsxiv -iop
   fi
 elif [ "$myname" = sxivlatest ]; then
-  #findlatest "$@"
-  findlatest "$@" | tr '\0' '\n' | nsxiv -iop
+  if [ $list_only = 1 ]; then
+    findlatest "$@" | tr '\0' '\n'
+  else
+    findlatest "$@" | tr '\0' '\n' | nsxiv -iop
+  fi
 fi

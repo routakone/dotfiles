@@ -1,10 +1,10 @@
 #!/bin/bash
 set -eu
 
-trap "echo siginit" INT
+trap "echo sigint" INT
 
 VIDS='3gp|avi|asf|divx|wmv|mp4|mkv|ts|m2ts|rmvb|mov|m4v|rv|ogm|flv|mpg|webm|video_ts.ifo'
-PICS='jpe?g|png|bmp|gif|tiff'
+PICS='jpe?g|png|bmp|gif|tiff|avif|webp'
 
 sort_created() {
   sort -zk 1nr
@@ -29,7 +29,7 @@ _findlatest "$@" | while read -r -d $'\0' d; do
     fi
     echo "$d"
     (
-      trap "echo siginit" INT
+      trap "echo sigint" INT
       nsxiv -ro "$d" <&3 || echo "exit $?"
     )&
     read -rn1 -p"press r to remove, other key to continue " ans <&3
