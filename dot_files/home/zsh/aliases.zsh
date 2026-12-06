@@ -1,20 +1,3 @@
-_myfastnotes() {
-  [ -d ~/.quickies ] || mkdir ~/.quickies
-  local zedtmp=$(mktemp -p ~/.quickies quicky.XXXXXXXXXX.md)
-  #vim -u NONE +star $zedtmp
-  vim +star $zedtmp
-  if [ -s $zedtmp ]; then
-    echo $zedtmp.old.md
-    mv $zedtmp $zedtmp.old.md
-    find ~/.quickies -type f -name 'quicky.*.old.md' -mtime +1 -delete -printf 'rm: %p\n'
-  else
-    echo $zedtmp
-    rm $zedtmp
-  fi
-}
-# for making notes. fast.
-#alias c='_myfastnotes'
-
 alias ls="ls --color=auto"
 alias k="an kubectl"
 

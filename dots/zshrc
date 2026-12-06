@@ -65,7 +65,6 @@ else
   #ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=5'
   #ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=4'
 fi
-# TODO some bindkeys ignored because we call bindkey -e later
 ZSH_AUTOSUGGEST_STRATEGY=(history completion)
 # drops the suggestions when for alternatives
 #ZSH_AUTOSUGGEST_BUFFER_MAX_SIZE=20

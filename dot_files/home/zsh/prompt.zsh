@@ -53,17 +53,17 @@ load_prompt() {
     else
       local SUFFIX=$(printf '%%%%%%F{red}%.0s%%f' {1..$LVL})
     fi
-    export PS1="%F{green}${SSH_TTY:+%n@%m}%f%B${SSH_TTY:+:}%b%F{blue}%B%~%b%F{yellow}%B%(1j.*.)%(?..!)%b%f %B${SUFFIX}%b "
+    PS1="%F{green}${SSH_TTY:+%n@%m}%f%B${SSH_TTY:+:}%b%F{blue}%B%~%b%F{yellow}%B%(1j.*.)%(?..!)%b%f %B${SUFFIX}%b "
     if [[ -n "$TMUXING" ]]; then
       # Outside tmux, ZLE_RPROMPT_INDENT ends up eating the space after PS1, and
       # prompt still gets corrupted even if we add an extra space to compensate.
-      export ZLE_RPROMPT_INDENT=0
+      ZLE_RPROMPT_INDENT=0
     fi
   }
 
   # TODO ignored
   #export RPROMPT=$RPROMPT_BASE
-  export SPROMPT="zsh: correct %F{red}'%R'%f to %F{red}'%r'%f [%B%Uy%u%bes, %B%Un%u%bo, %B%Ue%u%bdit, %B%Ua%u%bbort]? "
+  SPROMPT="zsh: correct %F{red}'%R'%f to %F{red}'%r'%f [%B%Uy%u%bes, %B%Un%u%bo, %B%Ue%u%bdit, %B%Ua%u%bbort]? "
 
   # TODO
   #function zle-line-init zle-keymap-select {

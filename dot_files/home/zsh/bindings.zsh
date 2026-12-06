@@ -38,8 +38,6 @@ FZF_ALT_C_OPTS="--preview='test -n \"{}\" && ls {}'"
 
 
 
-#bindkey "^p" history-beginning-search-backward-end
-#bindkey "^n" history-beginning-search-forward-end
 
 #autoload -Uz select-word-style
 # Do this before loading syntax highlighter
@@ -114,9 +112,6 @@ bindkey \^Xe insert-datestamp
 #autoload -U down-line-or-beginning-search
 #zle -N down-line-or-beginning-search
 #zle -N up-line-or-beginning-search
-autoload -Uz history-search-end
-zle -N history-beginning-search-backward-end history-search-end
-zle -N history-beginning-search-forward-end  history-search-end
 bindkey "^[OA" up-line-or-history
 bindkey "^[OB" down-line-or-history
 

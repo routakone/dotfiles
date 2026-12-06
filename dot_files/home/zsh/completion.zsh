@@ -183,8 +183,6 @@ _recover_line_or_else() {
 zle -N up-line-or-history _recover_line_or_else
 #notice: needed
 _zle_line_finish() {
-  #Grml defined
-  whence zle-line-finish > /dev/null && zle-line-finish #TODO
   ZLE_LINE_ABORTED=$BUFFER
 }
 zle -N zle-line-finish _zle_line_finish

@@ -1,5 +1,4 @@
 autoload -Uz zargs
-compdef _precommand rg
 compdef _precommand an
 
 zman() {
@@ -134,10 +133,10 @@ load_hooks() {
         SECS="$((~~$SECS))s"
       fi
       ELAPSED="${ELAPSED}${SECS}"
-      export RPROMPT="%F{cyan}%{$__WINCENT[ITALIC_ON]%}${ELAPSED}%{$__WINCENT[ITALIC_OFF]%}%f $RPROMPT_BASE"
+      RPROMPT="%F{cyan}%{$__WINCENT[ITALIC_ON]%}${ELAPSED}%{$__WINCENT[ITALIC_OFF]%}%f $RPROMPT_BASE"
       unset ZSH_START_TIME
     else
-      export RPROMPT="$RPROMPT_BASE"
+      RPROMPT="$RPROMPT_BASE"
     fi
   }
   add-zsh-hook precmd -report-start-time
