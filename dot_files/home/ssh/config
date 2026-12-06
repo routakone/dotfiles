@@ -5,9 +5,14 @@ Include ~/.ssh.d/*
 Host *
   VisualHostKey yes
 
-  #insecure?
+  # Share one connection per host. The master stays in the background, so
+  # closing the first session does not wait for the others, and the next
+  # connection within ten minutes opens at once.
   ControlMaster=auto
-  ControlPath=~/.ssh/%r@%h:%p
+  ControlPersist=10m
+  # %C is a hash of the host, port and user: a fixed length, where a long host
+  # name could exceed the limit of a socket path.
+  ControlPath=~/.ssh/cm-%C
 
   ForwardAgent=no
 
