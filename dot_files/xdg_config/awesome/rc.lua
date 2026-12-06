@@ -695,7 +695,7 @@ awful.rules.rules = {
           "MessageWin",  -- kalarm.
           "QEMU",
           "Steam",
-          "Sxiv",
+          "Nsxiv",
           "Tor Browser", -- Needs a fixed window size to avoid fingerprinting by screen size.
           "Wine",
           "Wpa_gui",

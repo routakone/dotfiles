@@ -54,6 +54,30 @@ function QuakeConsole:set_visibility(visible)
    end
 end
 
+-- The size and the place of the configuration, on the screen the console is
+-- on. Only when it is started: after that it stays where it is moved to.
+function QuakeConsole:place()
+  local c = self.client
+  local area = c.screen.workarea
+  -- the geometry of a client is without its border
+  local border = 2 * c.border_width
+  local width, height = self.width, self.height
+  if width <= 1 then width = math.floor(area.width * width) end
+  if height <= 1 then height = math.floor(area.height * height) end
+  local x, y = area.x, area.y
+  if self.horiz == "right" then
+    x = x + area.width - width
+  elseif self.horiz == "center" then
+    x = x + math.floor((area.width - width) / 2)
+  end
+  if self.vert == "bottom" then
+    y = y + area.height - height
+  elseif self.vert == "center" then
+    y = y + math.floor((area.height - height) / 2)
+  end
+  c:geometry({ x = x, y = y, width = width - border, height = height - border })
+end
+
  function QuakeConsole:start_client()
    -- Sticky and on top
    -- c.ontop = true
@@ -75,6 +99,7 @@ end
        floating = true,
        callback = function(c)
          self.client = c
+         self:place()
          self:set_visibility(true)
        end,
      },
