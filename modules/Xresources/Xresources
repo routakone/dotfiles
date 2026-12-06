@@ -12,7 +12,6 @@
 ! Colors ---------------------------------------------------------------------
 
 ! my github base16
-! keep in sync with my alacritty config
 ! black
 #define base00        #f6f8fa
 #define base01        #e0e7ef

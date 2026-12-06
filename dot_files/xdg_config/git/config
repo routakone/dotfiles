@@ -1,15 +1,9 @@
 [commit]
         gpgSign = true
 
-[color]
-	ui = auto
-
 [core]
 	# todo assumes home
 	excludesfile = ~/.cvsignore
-
-[push]
-	default = simple
 
 [pull]
 	rebase = false
@@ -24,10 +18,6 @@
 [merge]
 	conflictStyle = diff3
 	log = 1000
-
-[protocol]
-	# Added in Git 2.18.0.
-	version = 2
 
 [help]
 	autocorrect = 2
@@ -79,21 +69,11 @@
 	# eg. `git get upstream/master`
 	get = "!f() { git fresh && git ff \"$@\"; }; f"
 
-	# equivalent to: graph --all
-        #gr = !git --paginate log --graph --all --pretty=format:'%C(auto)%h%Creset%C(auto)%d%Creset %s %C(magenta bold)(%cr)%Creset %C(cyan)<%= '<\%' %>aN>%Creset'
-
-	# requires Git 1.6.3 or later; %C(auto) requires Git 1.8.3 or later
-        #graph = !git --paginate log --graph --pretty=format:'%C(auto)%h%Creset%C(auto)%d%Creset %s %C(magenta bold)(%cr)%Creset %C(cyan)<%= '<\%' %>aN>%Creset'
-
 	# Show just the HEAD commit message (no indent) and nothing else
 	message = !git --paginate log -1 --pretty=format:%B
 	msg = message
 
 	no-edit = commit --amend --no-edit
-
-	# %C(auto) requires Git 1.8.3 or later
-        #one = !git --paginate log --pretty=format:'%C(auto)%h%Creset %s%C(auto)%d%Creset %C(magenta bold)(%cr)%Creset %C(cyan)<%= '<\%' %>aN>%Creset'
-        #oneline = !git --paginate log --pretty=format:'%C(auto)%h%Creset %s%C(auto)%d%Creset %C(magenta bold)(%cr)%Creset %C(cyan)<%= '<\%' %>aN>%Creset'
 
 	# requires Git 1.5.4 or later
 	p = add -p
@@ -105,15 +85,8 @@
 	# requires Git 1.6.2 or later
 	rollback = !sh -c 'git reset --merge HEAD~${1-1}' -
 
-	# "smartlog", although it's not that smart.
-	# Equivalent to `git graph --all --simplify-by-decoration.
-        #sl = !git --paginate log --graph --pretty=format:'%C(auto)%h%Creset%C(auto)%d%Creset %s %C(magenta bold)(%cr)%Creset %C(cyan)<%= '<\%' %>aN>%Creset' --all --simplify-by-decoration
-
 	st = status
 	staged = diff --cached --ignore-submodules=dirty
-
-	# %C(auto) requires Git 1.8.3 or later
-        #ten = !git --paginate log -10 --pretty=format:'%C(auto)%h%Creset%C(auto)%d%Creset %s %C(magenta bold)(%cr)%Creset %C(cyan)<%= '<\%' %>aN>%Creset'
 
 	# compensate for brain damage caused by using Mercurial
 	up = checkout
