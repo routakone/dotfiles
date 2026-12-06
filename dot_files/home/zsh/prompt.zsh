@@ -10,9 +10,8 @@ load_prompt() {
 
   # http://zsh.sourceforge.net/Doc/Release/User-Contributions.html
   autoload -Uz vcs_info
-  zstyle ':vcs_info:*' enable git hg
+  zstyle ':vcs_info:*' enable git
   zstyle ':vcs_info:*' check-for-changes true
-  zstyle ':vcs_info:*' disable-patterns "${(b)HOME}/code/(portal|portal-ee|portal-master)(|/*)"
   zstyle ':vcs_info:*' stagedstr "%F{green}●%f" # default 'S'
   zstyle ':vcs_info:*' unstagedstr "%F{red}●%f" # default 'U'
   zstyle ':vcs_info:*' use-simple true
@@ -21,32 +20,6 @@ load_prompt() {
   # window title, see commands.zsh.
   zstyle ':vcs_info:git*:*' formats '[%b%m%c%u] ' '%b' # default ' (%s)-[%b]%c%u-'
   zstyle ':vcs_info:git*:*' actionformats '[%b|%a%m%c%u] ' '%b|%a' # default ' (%s)-[%b|%a]%c%u-'
-  zstyle ':vcs_info:hg*:*' formats '[%m%b] ' '%b'
-  zstyle ':vcs_info:hg*:*' actionformats '[%b|%a%m] ' '%b|%a'
-  zstyle ':vcs_info:hg*:*' branchformat '%b'
-  zstyle ':vcs_info:hg*:*' get-bookmarks true
-  zstyle ':vcs_info:hg*:*' get-revision true
-  zstyle ':vcs_info:hg*:*' get-mq false
-  zstyle ':vcs_info:hg*+gen-hg-bookmark-string:*' hooks hg-bookmarks
-  zstyle ':vcs_info:hg*+set-message:*' hooks hg-message
-
-  function +vi-hg-bookmarks() {
-    emulate -L zsh
-    if [[ -n "${hook_com[hg-active-bookmark]}" ]]; then
-      hook_com[hg-bookmark-string]="${(Mj:,:)@}"
-      ret=1
-    fi
-  }
-
-  function +vi-hg-message() {
-    emulate -L zsh
-
-    # Suppress hg branch display if we can display a bookmark instead.
-    if [[ -n "${hook_com[misc]}" ]]; then
-      hook_com[branch]=''
-    fi
-    return 0
-  }
 
   function +vi-git-untracked() {
     emulate -L zsh
