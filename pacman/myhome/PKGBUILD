@@ -2,7 +2,7 @@
 
 pkgname=myhome
 pkgver=0.5
-pkgrel=7
+pkgrel=8
 pkgdesc='My cli utils'
 url="https://github.com/routakone/dotfiles.git"
 arch=('any')
@@ -70,7 +70,8 @@ optdepends=(
   imagemagick xclip
   # dmenu_altt
   dmenu wmctrl
-  sway
+  # sway/config: wallpaper, idle timer, locker and launcher
+  sway swaybg swayidle swaylock wmenu
   # fusexiv
   fuse-zip
   # sc and sclive
