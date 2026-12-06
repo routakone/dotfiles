@@ -16,7 +16,10 @@ if [ -n "$BASH_VERSION" ]; then
   fi
 fi
 
-if [ -z "${SSH_AUTH_SOCK:-}" ]; then
+# The agent of openssh, where its socket unit is in use:
+#   systemctl --user enable --now ssh-agent.socket
+# Elsewhere the variable stays unset, and ssh asks for the passphrase itself.
+if [ -z "${SSH_AUTH_SOCK:-}" ] && [ -S "${XDG_RUNTIME_DIR:-}/ssh-agent.socket" ]; then
     export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
 fi
 
