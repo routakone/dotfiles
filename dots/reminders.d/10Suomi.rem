@@ -95,7 +95,8 @@ REM Jul 6 CAL Eino Leinon päivä
 REM Sat Jun 20 CAL Juhannuspäivä
 REM Oct 10 CAL Aleksis Kiven p.
 REM Oct 24 CAL YK:n päivä
-REM Sat Nov 1 CAL Pyhäinpäivä
+# la 31.10. - 6.11.
+REM Sat Oct 31 CAL Pyhäinpäivä
 REM Nov 6 CAL Svenska dagen
 REM Sun Nov 8 CAL Isänpäivä
 REM Sun Dec 25 -28 CAL 1. adventtisunn.
@@ -120,8 +121,10 @@ REM Dec 28 CAL Viatt. lasten p.
 #REM Sun 1 Apr --7 MSG Kesäaika alkaa.
 #REM Sun 1 Nov --7 MSG Kesäaika päättyy.
 #MYMOD
-REM Sun Jun 1 -7 +[my_warn] AT 3.00 MSG %"Kesäaika alkaa.%" %b on %a %2
-REM Sun Nov 1 -7 +[my_warn] At 4.00 MSG %"Kesäaika päättyy.%" %b on %a %2
+# Maaliskuun ja lokakuun viimeinen sunnuntai. --7 eikä -7, joka ei laske
+# OMIT-päiviä: pääsiäisen osuessa väliin se antaisi lauantain.
+REM Sun Apr 1 --7 +[my_warn] AT 3.00 MSG %"Kesäaika alkaa.%" %b on %a %2
+REM Sun Nov 1 --7 +[my_warn] At 4.00 MSG %"Kesäaika päättyy.%" %b on %a %2
 
 # Kuun vaiheet
 REM [trigger(moondate(0))] SPECIAL MOON 0
