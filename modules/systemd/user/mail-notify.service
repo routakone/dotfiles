@@ -1,0 +1,13 @@
+[Unit]
+Description=Show the notifications of system events that nothing could show
+Documentation=file://%h/.local/bin/notify_email_subject.sh
+
+[Service]
+# Waits for something that shows notifications when there are some to show.
+ExecStart=%h/.local/bin/notify_email_subject.sh --pending
+Restart=on-failure
+RestartSec=60
+SyslogIdentifier=mail-notify
+
+[Install]
+WantedBy=default.target
