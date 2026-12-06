@@ -56,33 +56,16 @@ the order of the names. How a module is run is told at `run_modules` in
 A file written under `dots_gen` is linked like the ones in `dot_files`. Write it
 on every run: one that no module wrote is removed as left over.
 
-# Notifications of system events
+# Notifications
 
-With [arch-setup](https://github.com/routakone/arch-setup) sec mails the errors
-of the journal to root. The `mailforward` module writes a `~/.forward` that
-tells the users of them on the desktop, without what the journal says: a user
-may not be allowed to read it.
+The `mailforward` module writes a `~/.forward` that keeps the mail of the user
+and shows each as a desktop notification, `New mail: <subject>`. The user
+timers mail when they fail.
 
-- Alias root to an account of its own in `/etc/postfix/aliases` and run
-  `postalias` on the file. Postfix does not run the commands of the `.forward`
-  of root as root. The mails stay in the mailbox of that account.
-- In the `options` of every user set `mail_admin_user` to that account, and in
-  its own `options` also `mail_listeners` to the users to tell. Run
-  `updatedots` as each.
-
-The `.forward` of the account runs `admin_notify.sh`, which mails the listeners
-a subject and nothing else: the kind of the event, which is the `desc` of the
-sec rule. So keep the logged line out of `desc`. The `.forward` of a listener
-runs `notify_email_subject.sh`, which shows the subject as a critical
-notification. Any other mail is shown as `New mail: <subject>`.
-
-Who sent a mail is read from the `Received` header that postfix adds, which
-has the uid of the sender, and not from `From`, which the sender writes.
-
-A notification that nothing can show, as when the user is not logged in, is
-kept in `~/.local/state/mail-notify/pending`. `mail-notify.service` shows the
-kept ones together once something shows notifications: it starts at the login
-and when one is kept.
+The errors of the system are told of by `syswatch` of
+[arch-setup](https://github.com/routakone/arch-setup): on the desktop as
+notifications, and in tmux the status line has the number of the events not
+seen yet as `!<number>`. `syswatch` prints them.
 
 # Manual setup
 

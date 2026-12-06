@@ -1,9 +1,3 @@
-# See "Notifications of system events" in README.md
 #skip_mailforward=0
-# The account that gets the mail of root: the one root is aliased to in
-# /etc/postfix/aliases
-mail_admin_user=root
-# In the options of that account: the users it tells of the mail of root
-#mail_listeners="user1 user2"
 
 # vim: set filetype=vim
