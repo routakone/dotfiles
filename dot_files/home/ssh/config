@@ -15,5 +15,8 @@ Host *
   ControlPath=~/.ssh/cm-%C
 
   ForwardAgent=no
+  # Where there is an agent (see ~/.profile), a key is added to it when it is
+  # first used, and its passphrase is asked only once.
+  AddKeysToAgent yes
 
   IdentitiesOnly yes
