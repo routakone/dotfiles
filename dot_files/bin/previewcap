@@ -1,9 +1,14 @@
 #!/bin/sh
 set -eu
 
+# The card of the display, the one gamecap records: displaydevice of
+# screencap.conf, card1 without it.
+displaydevice=1
+[ ! -f ~/.config/screencap.conf ] || . ~/.config/screencap.conf
+
 ffmpeg \
   -xerror -hide_banner \
-  -device /dev/dri/card1 -framerate 60000/1001 -f kmsgrab -i - \
+  -device /dev/dri/card"$displaydevice" -framerate 60000/1001 -f kmsgrab -i - \
   -ss 1 -vf 'hwmap=derive_device=vaapi,scale_vaapi=w=1920:h=1080:format=nv12,hwdownload,format=nv12' -f nut -c:v rawvideo - \
   | mpv --profile=low-latency \
   --no-osc \
