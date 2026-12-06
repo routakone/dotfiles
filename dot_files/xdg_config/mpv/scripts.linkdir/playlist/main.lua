@@ -17,7 +17,6 @@ end
 
 local function doit(direction)
   local path = mp.get_property("path", "")
-  local dir, filename = mputils.split_path(path)
   local pl = mp.get_property_native("playlist", {})
   local pl_current = mp.get_property_number("playlist-pos", 0) + 1
 

@@ -5,9 +5,6 @@ __WINCENT[ITALIC_OFF]=$'\e[23m'
 
 load_prompt() {
   # from wincent
-  autoload -U colors
-  colors
-
   # http://zsh.sourceforge.net/Doc/Release/User-Contributions.html
   autoload -Uz vcs_info
   zstyle ':vcs_info:*' enable git
@@ -28,7 +25,7 @@ load_prompt() {
     fi
   }
 
-  RPROMPT_BASE="\${vcs_info_msg_0_}%F{blue}%f"
+  RPROMPT_BASE="\${vcs_info_msg_0_}"
   setopt PROMPT_SUBST
 
   # Anonymous function to avoid leaking variables.

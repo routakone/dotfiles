@@ -164,7 +164,7 @@ function QuakeConsole:toggle()
    if self.client.first_tag ~= capi.mouse.screen.selected_tag then
      self:set_visibility(true)
    else
-     self:set_visibility(self.hidden)
+     self:set_visibility(false)
    end
  end
 

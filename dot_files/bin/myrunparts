@@ -7,11 +7,7 @@ _RET=0
 for f in "$dir"/*; do
   [ -f "$f" ] || continue
   ret=0
-  case "$f" in
-    *)
-      sh "$f" || ret=$?
-      ;;
-  esac
+  sh "$f" || ret=$?
   if [ "$ret" != 0 ]; then
     echo "<3>${0##*/}: ${f##*/} failed with $ret" >&2
   fi

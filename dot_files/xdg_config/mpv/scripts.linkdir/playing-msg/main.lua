@@ -19,6 +19,7 @@ local timer
 
 local function show_msg(verbose, t)
   local fn = m.strip_url(mp.get_property("path"))
+  local bn
   local cwdsub = string.sub(fn, 1, string.len(cwd))
   printdbg('cwdsub: ' .. cwdsub)
   if cwdsub ~= cwd then
