@@ -72,10 +72,14 @@ load_hooks() {
 
   function -set-tab-and-window-title() {
     emulate -L zsh
-    local CMD="${1:gs/$/\\$}"
-    print -Pn "\e]0;$CMD:q\a"
+    # The text is a directory, a branch or a command, and none of it is to be
+    # expanded: print -P would run a $(command) or `command` in it, since
+    # PROMPT_SUBST is set, and expand its % sequences. A control character in
+    # it would end the escape sequence and start one of its own.
+    local title=${1//[[:cntrl:]]/}
+    print -rn -- $'\e]0;'"$title"$'\a'
     if [ -n "$TMUX" ]; then
-      print -Pn "\ek$CMD\e\\"
+      print -rn -- $'\ek'"$title"$'\e\\'
     fi
   }
 
