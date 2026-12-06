@@ -91,18 +91,11 @@ load_hooks() {
   # Executed before displaying prompt.
   function -update-window-title-precmd() {
     emulate -L zsh
-    local msg
-    if [[ $TERM == screen* ]] || [[ $TERM == tmux* ]]; then
-      if [[ -n ${vcs_info_msg_1_} ]] ; then
-        msg=${vcs_info_msg_1_}
-      else
-        msg=zsh
-      fi
-    fi
-    # Show $PWD (for context) followed by the last command.
-    -set-tab-and-window-title "$(basename $PWD) > $msg"
+    # Show $PWD (for context) followed by the branch, which is the second
+    # format of vcs_info in prompt.zsh, or by the shell outside a repository.
+    -set-tab-and-window-title "$(basename $PWD) > ${vcs_info_msg_1_:-zsh}"
   }
-  add-zsh-hook precmd -update-window-title-precmd
+  # Added to precmd below, after the hook that runs vcs_info.
 
   # Executed before executing a command: $2 is one-line (truncated) version of
   # the command.
@@ -175,7 +168,8 @@ load_hooks() {
   }
   add-zsh-hook preexec -record-command
 
-  # Update vcs_info (slow) after any command that probably changed it.
+  # Update vcs_info after every command. Any of them may have changed the
+  # state, and the first word does not tell which: an git pull, nvim, make.
   function -maybe-show-vcs-info() {
     local LAST="$__WINCENT[LAST_COMMAND]"
 
@@ -190,17 +184,11 @@ load_hooks() {
       return
     fi
 
-    # Check first word; via:
-    # http://tim.vanwerkhoven.org/post/2012/10/28/ZSH/Bash-string-manipulation
-    case "$LAST[(w)1]" in
-      cd|cp|git|rm|touch|mv)
-        vcs_info
-        ;;
-      *)
-        ;;
-    esac
+    # Nothing ran: the user just hit enter.
+    [[ $LAST == "<unset>" ]] || vcs_info
   }
   add-zsh-hook precmd -maybe-show-vcs-info
+  add-zsh-hook precmd -update-window-title-precmd
 }
 if [ "$TERM" != linux ]; then
   load_hooks

@@ -17,10 +17,12 @@ load_prompt() {
   zstyle ':vcs_info:*' unstagedstr "%F{red}●%f" # default 'U'
   zstyle ':vcs_info:*' use-simple true
   zstyle ':vcs_info:git+set-message:*' hooks git-untracked
-  zstyle ':vcs_info:git*:*' formats '[%b%m%c%u] ' # default ' (%s)-[%b]%c%u-'
-  zstyle ':vcs_info:git*:*' actionformats '[%b|%a%m%c%u] ' # default ' (%s)-[%b|%a]%c%u-'
-  zstyle ':vcs_info:hg*:*' formats '[%m%b] '
-  zstyle ':vcs_info:hg*:*' actionformats '[%b|%a%m] '
+  # The first format is for the prompt, the second (vcs_info_msg_1_) for the
+  # window title, see commands.zsh.
+  zstyle ':vcs_info:git*:*' formats '[%b%m%c%u] ' '%b' # default ' (%s)-[%b]%c%u-'
+  zstyle ':vcs_info:git*:*' actionformats '[%b|%a%m%c%u] ' '%b|%a' # default ' (%s)-[%b|%a]%c%u-'
+  zstyle ':vcs_info:hg*:*' formats '[%m%b] ' '%b'
+  zstyle ':vcs_info:hg*:*' actionformats '[%b|%a%m] ' '%b|%a'
   zstyle ':vcs_info:hg*:*' branchformat '%b'
   zstyle ':vcs_info:hg*:*' get-bookmarks true
   zstyle ':vcs_info:hg*:*' get-revision true
