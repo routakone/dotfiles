@@ -21,5 +21,16 @@ _systemctl() {
   fi
 }
 
+# The events of the system not seen yet, see syswatch of arch-setup.
+_syswatch() {
+  local events
+  command -v syswatch > /dev/null || return 0
+  events=$(syswatch --count) || return 0
+  if [ "$events" -gt 0 ]; then
+    color b r k; printf '!%s' "$events"; color --
+  fi
+}
+
 _systemctl
+_syswatch
 # vi: syntax=sh sts=2 expandtab
