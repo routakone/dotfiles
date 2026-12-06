@@ -20,6 +20,8 @@ fi
 
 tmp=$(mktemp -d)
 cp "$places" "$tmp"/places.sqlite
+# While the browser runs, the newest visits are only in the write-ahead log.
+[ ! -f "$places"-wal ] || cp "$places"-wal "$tmp"/places.sqlite-wal
 
 last_url=$(sqlite3 "$tmp"/places.sqlite 'select a.url from moz_places a, moz_historyvisits b where a.id=b.place_id ORDER BY b.visit_date DESC LIMIT 1')
 rm -rf "$tmp"
