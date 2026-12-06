@@ -2,11 +2,11 @@
 
 pkgname=myhome
 pkgver=0.5
-pkgrel=9
+pkgrel=10
 pkgdesc='My cli utils'
 url="https://github.com/routakone/dotfiles.git"
 arch=('any')
-license=('Apache')
+license=('Apache-2.0')
 depends=(
   bat
   byobu
@@ -70,8 +70,8 @@ optdepends=(
   imagemagick xclip
   # dmenu_altt
   dmenu wmctrl
-  # sway/config: wallpaper, idle timer, locker and launcher
-  sway swaybg swayidle swaylock wmenu
+  # sway/config: wallpaper, idle timer, locker, launcher and notifications
+  sway swaybg swayidle swaylock wmenu mako
   # fusexiv
   fuse-zip
   # sc and sclive

@@ -42,6 +42,12 @@ exec swayidle -w \
          before-sleep '$lock' \
          lock '$lock'
 
+### Notifications
+#
+# Started here and not by the first notification: syswatch of arch-setup waits
+# for the service before it sends one.
+exec mako
+
 ### Input configuration
 #
 # Example configuration:
@@ -224,7 +230,9 @@ bar {
     }
 }
 
+# Every window floats. Those of Xwayland have no app_id.
 for_window [app_id=".*"] floating enable
+for_window [shell="xwayland"] floating enable
 default_border pixel 2
 default_floating_border pixel 2
 
