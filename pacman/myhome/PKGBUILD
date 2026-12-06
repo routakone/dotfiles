@@ -2,7 +2,7 @@
 
 pkgname=myhome
 pkgver=0.5
-pkgrel=5
+pkgrel=6
 pkgdesc='My cli utils'
 url="https://github.com/routakone/dotfiles.git"
 arch=('any')
@@ -28,6 +28,8 @@ depends=(
   shlib network-hardening
 
   neovim python-pynvim
+  # the setup of vimfiles builds blink.cmp and the treesitter parsers
+  rustup tree-sitter-cli
   shellcheck bash-language-server
   vim-language-server
 

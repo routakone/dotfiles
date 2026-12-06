@@ -1,7 +1,7 @@
 pkgbase = myhome
 	pkgdesc = My cli utils
 	pkgver = 0.5
-	pkgrel = 5
+	pkgrel = 6
 	url = https://github.com/routakone/dotfiles.git
 	install = myhome.install
 	arch = any
@@ -25,6 +25,8 @@ pkgbase = myhome
 	depends = network-hardening
 	depends = neovim
 	depends = python-pynvim
+	depends = rustup
+	depends = tree-sitter-cli
 	depends = shellcheck
 	depends = bash-language-server
 	depends = vim-language-server
