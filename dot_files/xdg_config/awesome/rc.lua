@@ -195,24 +195,33 @@ gears.timer({
   timeout = 5 })
 
 
+-- The events of the system not seen yet, see syswatch of arch-setup: the same
+-- number as in the status line of tmux. A click takes them as seen, and the
+-- first button also opens the errors of the journal.
 local errorbox = {}
-errorbox.count = 0
 errorbox.widget = wibox.widget.textbox()
 errorbox.widget.visible = false
+function errorbox.update()
+  awful.spawn.easy_async({'syswatch', '--count'}, function(count, _, _, exit_code)
+    count = exit_code == 0 and tonumber(count) or 0
+    if count > 0 then
+      errorbox.widget:set_markup('<span color="red" font_weight="bold"> E'.. count .. ' </span>')
+    end
+    errorbox.widget.visible = count > 0
+  end)
+end
 function errorbox.reset(_, _, _, button)
   if button == 1 then
     awful.spawn({'alacritty', '-e', 'sudo', '-A', 'journalctl', '-b', '-r', '-p3'}, false)
   end
-  errorbox.widget.visible = false
-  errorbox.count = 0
+  awful.spawn.easy_async({'syswatch'}, errorbox.update)
 end
 errorbox.widget:connect_signal('button::press', errorbox.reset)
-function errorbox:failed()
-  errorbox.count = 1 + errorbox.count
-  errorbox.widget.visible = true
-  errorbox.widget:set_markup('<span color="red" font_weight="bold"> E'.. errorbox.count .. ' </span>')
-  awful.spawn({'paplay', '-n', 'awesome', '--property=media.role=event', '--volume=40000', '/usr/share/sounds/freedesktop/stereo/message-new-instant.oga'}, false)
-end
+gears.timer({
+  autostart = true,
+  call_now = true,
+  callback = errorbox.update,
+  timeout = 10 })
 
 
 
@@ -820,12 +829,6 @@ naughty.config.defaults.opacity = 0.8
 naughty.config.presets.low.presetname = 'low'
 naughty.config.presets.normal.presetname = 'normal'
 naughty.config.presets.critical.presetname = 'critical'
-naughty.config.presets.critical.callback = function(_, _, _, _, title, _, _, _, _)
-  if title == 'Critical event' then
-    errorbox.failed()
-  end
-  return true
-end
 -- }}}
 
 
