@@ -12,9 +12,19 @@ fi
 # --rebase ignores --verify signatures so turn back into merging
 cd ~/dotfiles
 git pull $verify
-./install.sh
-./init.sh "$@"
-
+# before the dotfiles init.sh, which runs with the library of vimfiles
 git -C vim pull $verify
+
+./install.sh
+# init.sh fails when a module does. That must not keep vimfiles from updating,
+# so go on and report it at the end.
+failed=
+./init.sh "$@" || failed=dotfiles
+
 vim/install.sh
-vim/init.sh "$@"
+vim/init.sh "$@" || failed="${failed:+$failed }vimfiles"
+
+if [ -n "$failed" ]; then
+  echo "updatedots: init.sh failed in: $failed" >&2
+  exit 1
+fi
