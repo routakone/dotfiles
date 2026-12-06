@@ -45,6 +45,39 @@ for arg; do
   esac
 done
 
+# Remove the links into this checkout whose target is gone, that is, what was
+# removed or renamed here. Looks where the links are made file by file. Of the
+# home directory that is its top level and the directories that have files
+# here: all of it would take too long. So a directory removed from home/ keeps
+# its links.
+prune_stale_links() {
+  local root d link tops=()
+  root=$(readlink -m -- "$L_GIT_ROOT")
+  for d in "$L_GIT_ROOT"/dot_files/home/*/ "$L_GEN_DIR"/home/*/; do
+    [ -d "$d" ] || continue
+    d=${d%/}
+    tops+=("$L_HOME/.${d##*/}")
+  done
+  for d in "$L_GIT_ROOT"/dot_files/home_nodot/*/ "$L_GEN_DIR"/home_nodot/*/; do
+    [ -d "$d" ] || continue
+    d=${d%/}
+    tops+=("$L_HOME/${d##*/}")
+  done
+  {
+    find "$L_HOME" -maxdepth 1 -xtype l -print0
+    find "$L_XDG_CONFIG" "$L_XDG_DATA" "$L_USER_BINARIES" "${tops[@]}" \
+      -xdev -xtype l -print0 2> /dev/null || true
+  } | while IFS= read -r -d '' link; do
+    case "$(readlink -m -- "$link")" in
+      "$root"/*)
+        msg "Removing stale link: $link"
+        rm -- "$link"
+        ;;
+    esac
+  done
+}
+
+
 log notice "(Re)Initializing $(basename "$PWD") with:"
 msg "HOME=$L_HOME"
 msg "XDG_CONFIG_DIR=$L_XDG_CONFIG"
@@ -63,7 +96,24 @@ done
 
 
 msg "Installing modules"
+gen_start=$(date +%s)
 run_modules "$modbase" install_module
+
+# A generated file that no module wrote on this run is left from a module that is
+# gone or no longer generates it. A failed module did not get to write its
+# files, so then nothing can be told apart.
+if [ -z "$g_failed_modules" ]; then
+  # the loop reads the pipe, so keep the terminal for the question
+  exec 3<&0
+  find "$L_GEN_DIR" -mindepth 2 ! -type d ! -newermt "@$((gen_start - 1))" -print0 |
+    while IFS= read -r -d '' f; do
+      if confirm "remove stale generated file '$f'?" <&3; then
+        msg "Removing: $f"
+        rm -- "$f"
+      fi
+    done
+  exec 3<&-
+fi
 
 debug=
 case $- in
@@ -71,5 +121,7 @@ case $- in
 esac
 #A way to handle overwrite policy with ln.
 bash ${debug:+-x} "$L_LIB_PATH"/dot_files.sh "${dotargs[@]}" "$L_GIT_ROOT"/dots_gen
+
+prune_stale_links
 
 [ -z "$g_failed_modules" ] || error "failed modules: $g_failed_modules"
