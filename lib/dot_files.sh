@@ -4,8 +4,17 @@ set -eu
 # shellcheck source=install.sh
 . "$L_LIB_PATH/install.sh"
 
+# The base directories are not created without telling
+make_basedir() {
+  local ans
+  [ -d "$1" ] && return 0
+  msg "Creating $1"
+  [ -n "${BATCH:-}" ] || read -rp"press key to continue" ans
+  mkdir -p -- "$1"
+}
+
 get_installpath() {
-  local conffile="$1" ans
+  local conffile="$1"
   case "$conffile" in
     "$myroot"/home/*)
       installpath=$L_HOME/.${conffile#"$myroot/home/"}
@@ -15,26 +24,17 @@ get_installpath() {
       ;;
     "$myroot"/xdg_config/*)
       installpath=$L_XDG_CONFIG/${conffile#"$myroot/xdg_config/"}
-      if ! [ -d "$L_XDG_CONFIG" ]; then
-        echo "creating $L_XDG_CONFIG, press key to continue"
-        [ -n "${BATCH:-}" ] || read -r ans
-        mkdir -p -- "$L_XDG_CONFIG"
-      fi
+      make_basedir "$L_XDG_CONFIG"
       ;;
     "$myroot"/bin/*)
       installpath=$L_USER_BINARIES/${conffile#"$myroot/bin/"}
       ;;
     "$myroot"/xdg_data/*)
       installpath=$L_XDG_DATA/${conffile#"$myroot/xdg_data/"}
-      if ! [ -d "$L_XDG_DATA" ]; then
-        echo creating "$L_XDG_DATA, press key to continue"
-        [ -n "${BATCH:-}" ] || read -r ans
-        mkdir -p -- "$L_XDG_DATA"
-      fi
+      make_basedir "$L_XDG_DATA"
       ;;
     *)
-      echo "unknown path: $conffile" >&2
-      exit 1
+      error "unknown path: $conffile"
       ;;
   esac
   if [ "$islinkdir" = 1 ]; then
@@ -75,17 +75,16 @@ do
 
     if [ -d "$conffile" ] && [ ! -h "$conffile" ] && [ "$islinkdir" = 0 ]; then
       if [ -h "$installpath" ]; then
-	echo -n "Remove link: $installpath? [y/N]: "
-        # BATCH replaces without asking, like Lln does
-        ans=y
-        [ -n "${BATCH:-}" ] || read -r ans <&3
-	[ "$ans" != y ] && echo skipping "$installpath" && continue
-	rm "$installpath"
+        if ! confirm "remove link '$installpath'?" <&3; then
+          warn "skipping $installpath"
+          continue
+        fi
+        rm -- "$installpath"
       fi
       [ -d "$installpath" ] || mkdir "$installpath"
     else
       installdir=${installpath%/*}
-      [ -d "$installdir" ] || mkdir -p "$installdir" || { echo skipping "$installpath" && continue; }
+      [ -d "$installdir" ] || mkdir -p "$installdir" || { warn "skipping $installpath"; continue; }
       Lln "$conffile" "$installpath" <&3
     fi
   done
