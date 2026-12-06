@@ -106,7 +106,9 @@ load_hooks() {
   }
   add-zsh-hook preexec -update-window-title-preexec
 
-  typeset -F SECONDS
+  # -g: without it the type would last only until this function returns, and
+  # the elapsed time would be in whole seconds
+  typeset -gF SECONDS
   function -record-start-time() {
     emulate -L zsh
     ZSH_START_TIME=${ZSH_START_TIME:-$SECONDS}
