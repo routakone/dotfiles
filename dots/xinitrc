@@ -46,7 +46,7 @@ tmux -L "awesome_${DISPLAY}" new-session -s keepalive -d || true
 # No restart handling but these need to be in systemd session and processes
 # started by systemd --user are not.
 # Also it should be that session services are in hidepid group
-nj xss-lock -n /usr/lib/xsecurelock/dimmer -l -- /usr/bin/sh mylock &
+nj xss-lock -n /usr/lib/xsecurelock/dimmer -l -- mylock &
 awesome --no-argb
 
 # for subshells too
