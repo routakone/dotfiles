@@ -83,11 +83,6 @@ load_hooks() {
     fi
   }
 
-  # $HISTCMD (the current history event number) is shared across all shells
-  # (due to SHARE_HISTORY). Maintain this local variable to count the number of
-  # commands run in this specific shell.
-  HISTCMD_LOCAL=0
-
   # Executed before displaying prompt.
   function -update-window-title-precmd() {
     emulate -L zsh
@@ -102,7 +97,6 @@ load_hooks() {
   function -update-window-title-preexec() {
     emulate -L zsh
     setopt EXTENDED_GLOB
-    HISTCMD_LOCAL=$((++HISTCMD_LOCAL))
 
     # Skip ENV=settings, sudo, ssh; show first distinctive word of command;
     # mostly stolen from:

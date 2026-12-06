@@ -56,20 +56,6 @@ zl () {
   # [[ $PWD != $olddir ]] && Lpreview_dir
   [[ $PWD != $olddir ]] && ls -ltcrh
 }
-#TODO
-_zm () {
-  emulate  -L  zsh
-  local olddir=$PWD
-  z $BUFFER
-  BUFFER=
-  zle reset-prompt
-  [[ $PWD != $olddir ]] && zle menu-complete
-}
-zle -N zm _zm
-#bindkey '^[t' zm
-
-# hard names with videos
-compdef _precommand v #todo
 #compdef _mplayer m #todo
 #
 #todo seed here?

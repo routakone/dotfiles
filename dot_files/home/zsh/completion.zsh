@@ -7,15 +7,12 @@ compinit -d ${COMPDUMPFILE} || print 'Notice: no compinit available :('
 zstyle ':completion:*:approximate:'    max-errors 'reply=( $((($#PREFIX+$#SUFFIX)/3 )) numeric )'
 
 # don't complete backup files as executables
-zstyle ':completion:*:complete:-command-::commands' ignored-patterns '(aptitude-*|*\~)'
+zstyle ':completion:*:complete:-command-::commands' ignored-patterns '*\~'
 
 # start menu completion only if it could find no unambiguous initial string
 zstyle ':completion:*:correct:*'       insert-unambiguous true
 zstyle ':completion:*:corrections'     format $'%{\e[0;31m%}%d (errors: %e)%{\e[0m%}'
 zstyle ':completion:*:correct:*'       original true
-
-# activate color-completion
-zstyle ':completion:*:default'         list-colors ''
 
 # format on completion
 zstyle ':completion:*:descriptions'    format $'%{\e[0;31m%}completing %B%d%b%{\e[0m%}'
@@ -23,8 +20,6 @@ zstyle ':completion:*:descriptions'    format $'%{\e[0;31m%}completing %B%d%b%{\
 # automatically complete 'cd -<tab>' and 'cd -<ctrl-d>' with menu
 # zstyle ':completion:*:*:cd:*:directory-stack' menu yes select
 
-# insert all expansions for expand completer
-zstyle ':completion:*:expand:*'        tag-order all-expansions
 zstyle ':completion:*:history-words'   list false
 
 # activate menu
@@ -34,15 +29,9 @@ zstyle ':completion:*:history-words'   menu yes
 zstyle ':completion:*:history-words'   remove-all-dups yes
 zstyle ':completion:*:history-words'   stop yes
 
-# match uppercase from lowercase
-zstyle ':completion:*'                 matcher-list 'm:{a-z}={A-Z}'
-
 # separate matches into groups
 zstyle ':completion:*:matches'         group 'yes'
 zstyle ':completion:*'                 group-name ''
-
-# if there are more than 5 options allow selecting from a menu
-zstyle ':completion:*'                 menu select=5
 
 zstyle ':completion:*:messages'        format '%d'
 zstyle ':completion:*:options'         auto-description '%d'
@@ -88,8 +77,7 @@ zstyle ':completion:*:sudo:*' command-path /usr/local/sbin \
                                            /usr/sbin       \
                                            /usr/bin        \
                                            /sbin           \
-                                           /bin            \
-                                           /usr/X11R6/bin
+                                           /bin
 
 # provide .. as a completion
 zstyle ':completion:*' special-dirs ..

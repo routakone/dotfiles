@@ -105,9 +105,6 @@ bindkey '^Z' fg-bg
 
 #bindkey jk vi-cmd-mode
 
-#GRML makes it slow to type eol
-bindkey -r '^Ed'
-
 function insert-datestamp () { LBUFFER+=${(%):-'%D{%Y-%m-%d}'}; }
 zle -N insert-datestamp
 bindkey \^Xe insert-datestamp
