@@ -67,7 +67,7 @@
 	batdiff =  "!git diff --name-only --diff-filter=d | xargs bat --diff"
 
 	ff = merge --ff-only
-	fixup = !sh -c 'git commit --fixup=$1 ${@:2}' -
+	fixup = "!f() { rev=$1; shift; git commit --fixup=\"$rev\" \"$@\"; }; f"
 	fresh = remote update --prune
 	full = show --format=fuller
 

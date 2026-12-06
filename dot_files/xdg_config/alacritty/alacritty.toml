@@ -23,5 +23,3 @@ style = "Regular"
 key = "Escape"
 mods = "Control|Shift"
 action = "ToggleViMode"
-
-[terminal]
