@@ -2,10 +2,15 @@ All my home configurations.
 
 # Dependencies
 
-In arch linux, ensure all dependencies are installed by
+In arch linux the dependencies are those of the package in `pacman/myhome`.
+Install [shlib](https://github.com/routakone/shlib),
+[network-hardening](https://github.com/routakone/network-hardening) and
+[yay](https://aur.archlinux.org/packages/yay) first. Some of the others are in
+the AUR, so build with yay, which fetches them:
+
 ```
 cd pacman/myhome
-makepkg --syncdeps --install
+yay --build -i .
 ```
 
 # Installation

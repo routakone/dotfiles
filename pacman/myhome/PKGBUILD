@@ -7,6 +7,9 @@ pkgdesc='My cli utils'
 url="https://github.com/routakone/dotfiles.git"
 arch=('any')
 license=('Apache-2.0')
+# Not in the official repositories, see README. In the AUR: byobu,
+# vim-language-server, voikko-fi, voikko-libreoffice and xaskpass. My own, in
+# neither: shlib and network-hardening.
 depends=(
   bat
   byobu
@@ -42,8 +45,7 @@ depends=(
   gdm gnome-shell-extension-appindicator
   pipewire-audio pipewire-pulse pipewire-alsa
   wayland xorg-xwayland
-  # SUDO_ASKPASS and SSH_ASKPASS in environment.d and xinitrc; not in the
-  # official repositories
+  # SUDO_ASKPASS and SSH_ASKPASS in environment.d and xinitrc
   xaskpass
   wl-clipboard fwupd bluez-utils
   firefox
