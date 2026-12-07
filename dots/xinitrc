@@ -50,7 +50,7 @@ if command -v picom > /dev/null; then
   picom &
 fi
 
-# The idle time before the dimmer and the lock.
+# The idle time before the dimmer and the lock, and before the displays go off.
 # Without it the lock comes ten minutes after the dimmer.
 enable_screensaver || log warning "enable_screensaver failed, the screen locks late"
 

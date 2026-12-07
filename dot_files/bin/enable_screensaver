@@ -8,4 +8,7 @@ set -eu
 # Not "xset s on": that is the defaults of the server, a cycle of ten minutes.
 xset s 600 5
 xset s blank
+# The displays go off five minutes after the lock, as in sway/config. By default
+# they would at ten minutes, when the dimmer starts, and hide it.
+xset dpms 900 900 900
 xset +dpms
