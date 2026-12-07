@@ -87,7 +87,11 @@ setopt glob_complete # use PATTERN matching for the pattern instead of globbing 
 #make the list and menu appear sooner! Makes up for menu_complete
 unsetopt list_ambiguous
 unsetopt list_beep
-setopt inc_append_history
+# Write each command to the history file when it has finished, and not when it
+# starts: only then does extended_history have its duration, which was 0 for
+# every command with inc_append_history. Another shell sees the command when it
+# reads the file, as before, but now not while the command still runs.
+setopt inc_append_history_time
 unsetopt cdable_vars
 #unhash -f chpwd #Disable grml auto stack
 unsetopt flow_control
