@@ -65,7 +65,9 @@ _updates() {
   command -v pacman > /dev/null || return 0
   # Counted again only when a database or the installed packages changed: the
   # status line is drawn every few seconds.
-  if [ -n "${XDG_RUNTIME_DIR:-}" ]; then
+  # Without a runtime directory that can be written to, as after su, it is
+  # counted every time.
+  if [ -n "${XDG_RUNTIME_DIR:-}" ] && [ -w "$XDG_RUNTIME_DIR" ]; then
     cache=$XDG_RUNTIME_DIR/mystatus-updates
     for db in /var/lib/pacman/sync/*.db /var/lib/pacman/local; do
       [ ! "$db" -nt "$cache" ] || stale=1
@@ -74,7 +76,8 @@ _updates() {
   if [ -z "$cache" ] || [ ! -e "$cache" ] || [ -n "$stale" ]; then
     # pacman fails when there is nothing to upgrade
     count=$(pacman -Qu 2> /dev/null | grep -vc '\[ignored\]$') || true
-    [ -z "$cache" ] || printf '%s\n' "$count" > "$cache"
+    # the count is still shown when the write fails, e.g. on a full tmpfs
+    [ -z "$cache" ] || printf '%s\n' "$count" 2> /dev/null > "$cache" || true
   else
     read -r count < "$cache" || count=0
   fi
