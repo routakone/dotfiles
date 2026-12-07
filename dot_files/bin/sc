@@ -1,10 +1,21 @@
 #!/bin/sh
+# Records a window or a display with gpu-screen-recorder.
+#
+# usage: sc [replay] <target>
+#        sclive [replay] <target>
+#
+# <target> is the -w of gpu-screen-recorder. As sc, the sound is that of the
+# sink "my-sink", which is made here when it is missing: what plays to it is
+# recorded and not heard. As sclive, the sound is what the default output
+# plays.
+#
+# The video goes to ~/Videos. With replay nothing is written until SIGUSR1,
+# which saves the last half an hour to ~/Videos/replays.
 set -eu
 
 # hevc has better quality in amd despite the same bitrate with same qp? https://www.tomshardware.com/news/amd-intel-nvidia-video-encoding-performance-quality-tested
 
-# use gpu-screen-recorder instead. It doesn't drop frames and can show the
-# cursor.
+# gpu-screen-recorder doesn't drop frames and can show the cursor.
 # rm cap_sys_admin so it requires sudo instead
 
 # see also https://github.com/russelltg/wl-screenrec
@@ -13,10 +24,30 @@ set -eu
 # original resolution:
 # https://www.reddit.com/r/firefox/comments/1dtt4ea/i_want_to_set_the_resolution_of_firefoxs/
 
-si=my-sink
-if ! pactl list short sinks | grep "$si"; then
-  echo loading sink
-  pactl load-module module-null-sink media.class=Audio/Sink sink_name="$si" channel_map=stereo
+replay=
+if [ "${1:-}" = replay ]; then
+  replay=1
+  shift
 fi
-echo "using sink $si"
-exec gpu-screen-recorder -w "$1" -f 60 -a "$si".monitor -k hevc -q ultra -ab 160kbps -o ~/Videos/"video_$(date +"%F %T")".mkv
+if [ $# -ne 1 ]; then
+  echo "usage: ${0##*/} [replay] <target>" >&2
+  exit 1
+fi
+
+if [ "${0##*/}" = sclive ]; then
+  audio=default_output
+else
+  si=my-sink
+  if ! pactl list short sinks | grep "$si"; then
+    echo loading sink
+    pactl load-module module-null-sink media.class=Audio/Sink sink_name="$si" channel_map=stereo
+  fi
+  echo "using sink $si"
+  audio=$si.monitor
+fi
+
+if [ -n "$replay" ]; then
+  mkdir -p ~/Videos/replays
+  exec gpu-screen-recorder -w "$1" -c mkv -f 60 -a "$audio" -q ultra -ab 160kbps -r 1800 -k hevc -restart-replay-on-save yes -o ~/Videos/replays
+fi
+exec gpu-screen-recorder -w "$1" -f 60 -a "$audio" -k hevc -q ultra -ab 160kbps -o ~/Videos/"video_$(date +"%F %T")".mkv
