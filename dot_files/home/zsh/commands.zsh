@@ -192,16 +192,6 @@ if [ "$TERM" != linux ]; then
   load_hooks
 fi
 
-# adds `cdr` command for navigating to recent directories
-autoload -Uz chpwd_recent_dirs cdr add-zsh-hook
-add-zsh-hook chpwd chpwd_recent_dirs
-
-# enable menu-style completion for cdr
-zstyle ':completion:*:*:cdr:*:*' menu selection
-
-# fall through to cd if cdr is passed a non-recent dir as an argument
-zstyle ':chpwd:*' recent-dirs-default true
-
 # z goes to the most used directory that has the given words in its path, and
 # zi asks with fzf. After compinit, for the completion of z.
 if (( $+commands[zoxide] )); then
