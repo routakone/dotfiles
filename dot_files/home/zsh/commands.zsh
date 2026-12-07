@@ -149,9 +149,12 @@ load_hooks() {
     emulate -L zsh
     # Only in response to a user-initiated `cd`, not indirectly (eg. via another
     # function).
-    # cd is a function (aliases.zsh), which adds one more shfunc level.
+    # cd is a function (aliases.zsh), which adds one more shfunc level, and
+    # z and zi of zoxide add three: z, __zoxide_z, __zoxide_cd.
     if [[ $ZSH_EVAL_CONTEXT == toplevel:shfunc ||
-          ( $ZSH_EVAL_CONTEXT == toplevel:shfunc:shfunc && $funcstack[2] == cd ) ]]; then
+          ( $ZSH_EVAL_CONTEXT == toplevel:shfunc:shfunc && $funcstack[2] == cd ) ||
+          ( $ZSH_EVAL_CONTEXT == toplevel:shfunc:shfunc:shfunc:shfunc &&
+            $funcstack[2] == __zoxide_cd && $funcstack[4] == (z|zi) ) ]]; then
       ls -a
     fi
   }
@@ -198,3 +201,9 @@ zstyle ':completion:*:*:cdr:*:*' menu selection
 
 # fall through to cd if cdr is passed a non-recent dir as an argument
 zstyle ':chpwd:*' recent-dirs-default true
+
+# z goes to the most used directory that has the given words in its path, and
+# zi asks with fzf. After compinit, for the completion of z.
+if (( $+commands[zoxide] )); then
+  eval "$(zoxide init zsh)"
+fi
