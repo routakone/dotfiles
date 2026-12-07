@@ -73,8 +73,6 @@ seen yet as `!<number>`. `syswatch` prints them.
 
 # Manual setup
 
-- Set nerd console fonts
-
 - Enable tray icons:
 ```
 gnome-extensions enable appindicatorsupport@rgcjonas.gmail.com
