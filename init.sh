@@ -65,8 +65,12 @@ prune_stale_links() {
   done
   {
     find "$L_HOME" -maxdepth 1 -xtype l -print0
+    # The image layers of podman are most of the files under the data directory
+    # and no link is made into them. -type l first, as it is answered from the
+    # directory entry: -xtype alone stats every file.
     find "$L_XDG_CONFIG" "$L_XDG_DATA" "$L_USER_BINARIES" "${tops[@]}" \
-      -xdev -xtype l -print0 2> /dev/null || true
+      -xdev -path "$L_XDG_DATA/containers" -prune -o \
+      -type l -xtype l -print0 2> /dev/null || true
   } | while IFS= read -r -d '' link; do
     case "$(readlink -m -- "$link")" in
       "$root"/*)
