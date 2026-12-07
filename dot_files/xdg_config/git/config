@@ -3,6 +3,20 @@
 
 [core]
 	excludesfile = ~/.cvsignore
+	# Git dies when its pager is missing, so less where delta is not installed.
+	pager = "if command -v delta >/dev/null; then exec delta; else exec less; fi"
+
+[interactive]
+	# add -p: delta colors the hunks, but keeps the lines as git wrote them
+	diffFilter = "if command -v delta >/dev/null; then exec delta --color-only; else exec cat; fi"
+
+[delta]
+	# n and N of less move from file to file
+	navigate = true
+	# no question to the terminal, which tmux may not pass on
+	dark = true
+	# the colors of the terminal, 16 to 21 as base16-shell sets them
+	syntax-theme = base16-256
 
 [pull]
 	rebase = false
