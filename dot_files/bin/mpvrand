@@ -7,6 +7,7 @@ import subprocess
 import sys
 import os
 import select
+import time
 from os import O_NONBLOCK
 import threading
 import queue
@@ -335,6 +336,12 @@ class Transfer:
         self.responses = 0
         self.mpv_outbuf = b''
         self.mpv_connected = True
+        # Shuffled files are loaded without playing, as the first one found is
+        # the same every time. What plays first is picked by a shuffle: the
+        # one at the end of the search, or when the search is slow, one that is
+        # made START_WAIT seconds after the first file.
+        self.started = not shuffle
+        self.start_deadline = None
         # the requests of move_playing_first
         self.pos_request = None
         self.move_request = None
@@ -343,8 +350,11 @@ class Transfer:
         debug('transfer')
         while self.mpv_connected and not (
                 fdout.eof() and (self.requests == self.responses)):
+            timeout = None
+            if self.start_deadline is not None:
+                timeout = max(0, self.start_deadline - time.monotonic())
             (readable, writable, exceptional) = \
-                    select.select(self.readables, self.writables, [])
+                    select.select(self.readables, self.writables, [], timeout)
             did_nothing = True
             if mpv_socket in readable:
                 self.process_mpv_responses(mpv_socket)
@@ -354,6 +364,10 @@ class Transfer:
                 did_nothing = False
             if fdout in readable:
                 self.load_files(fdout, mpv_socket)
+                did_nothing = False
+            if (self.start_deadline is not None and
+                    time.monotonic() >= self.start_deadline):
+                self.start_late(fdout, mpv_socket)
                 did_nothing = False
             if did_nothing:
                 debug(readable)
@@ -380,22 +394,21 @@ class Transfer:
                 trace('transfer read: ' + path)
                 self.found_files += 1
                 self.requests += 1
+                if not self.started and self.start_deadline is None:
+                    self.start_deadline = time.monotonic() + START_WAIT
                 # trace(path)
                 request = json.dumps(
                         {'command':
-                            ['loadfile', path, 'append-play'],
+                            ['loadfile', path,
+                             'append-play' if self.started else 'append'],
                             'request_id': self.requests})
 
                 trace(request)
                 # TODO cache encoder
                 request = request.encode() + b'\n'
 
-                if shuffle and self.found_files % 100 == 0:
-                    self.requests += 1
-                    shufflerequest = json.dumps(
-                            {'command': ['playlist-shuffle'],
-                                'request_id': self.requests})
-                    request += shufflerequest.encode() + b'\n'
+                if shuffle and self.found_files % SHUFFLE_EVERY == 0:
+                    request += self.shuffle_requests(False)
 
                 try:
                     self.mpv_write_interruptible(mpv_socket, request)
@@ -423,12 +436,8 @@ class Transfer:
 
         if shuffle and self.found_files > 0:
             request = b''
-            if self.found_files % 100 != 0:
-                self.requests += 1
-                shufflerequest = json.dumps(
-                        {'command': ['playlist-shuffle'],
-                            'request_id': self.requests})
-                request += shufflerequest.encode() + b'\n'
+            if self.found_files % SHUFFLE_EVERY != 0 or not self.started:
+                request += self.shuffle_requests(True)
             # The file that plays went somewhere into the list with the rest,
             # and mpv exits at the end of the list without playing what is
             # before it. Ask where it is: move_playing_first has the answer.
@@ -446,6 +455,41 @@ class Transfer:
             except BlockingIOError:
                 debug('end mpv write would block')
                 self.writables.append(mpv_socket)
+
+    # The request that shuffles the list and, with start when nothing plays
+    # yet, the one that starts to play it.
+    def shuffle_requests(self, start):
+        self.requests += 1
+        request = json.dumps(
+                {'command': ['playlist-shuffle'],
+                    'request_id': self.requests}).encode() + b'\n'
+        if start and not self.started:
+            self.started = True
+            self.start_deadline = None
+            self.requests += 1
+            request += json.dumps(
+                    {'command': ['playlist-play-index', 0],
+                        'request_id': self.requests}).encode() + b'\n'
+        return request
+
+    # START_WAIT is over and the search goes on: play one of what was found.
+    def start_late(self, fdout, mpv_socket):
+        debug('start late, found_files: ' + str(self.found_files))
+        request = self.shuffle_requests(True)
+        if mpv_socket in self.writables:
+            # behind what waits there, on_mpv_writable sends both
+            self.mpv_outbuf += request
+            return
+        try:
+            self.mpv_write_interruptible(mpv_socket, request)
+        except BrokenPipeError:
+            debug('mpv exited, broken pipe')
+            self.mpv_connected = False
+        except BlockingIOError:
+            debug('start mpv write would block')
+            self.writables.append(mpv_socket)
+            if fdout in self.readables:
+                self.readables.remove(fdout)
 
     # Moves the file that plays to the start of the shuffled list, so that all
     # the others come after it. data is the answer to pos_request.
@@ -528,6 +572,10 @@ class Transfer:
 loglevel = int(os.getenv('LOG_LEVEL', 2))
 
 shuffle = False
+# The files found later get among the earlier ones: a shuffle after this many.
+SHUFFLE_EVERY = 100
+# when the shuffled list starts to play, see Transfer
+START_WAIT = 0.5
 
 
 def parse_args():
