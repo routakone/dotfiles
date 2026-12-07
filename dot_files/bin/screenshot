@@ -2,6 +2,7 @@
 set -eu
 # not /tmp: a predictable name there can be pre-created by another user
 tmpdir=$XDG_RUNTIME_DIR/screenshot
+# shellcheck disable=SC2174 # the directories above it are there already
 mkdir -pm0700 "$tmpdir" || true
 d=$(date +%F)
 count=$(find "$tmpdir" -maxdepth 1 -type f -name '*.png' -printf x | wc -c)

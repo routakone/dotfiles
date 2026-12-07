@@ -3,6 +3,7 @@
 
 #Systemd files cannot be symlinked
 install_module() {
+  # shellcheck disable=SC2154 # modbase is of init.sh
   confpath=$modbase/systemd
   # The copies made on the previous run. A link shows where it came from, a copy
   # does not, so this is how the copy of a removed unit is found.
@@ -10,7 +11,7 @@ install_module() {
 
   mkdir -p "$L_XDG_CONFIG/systemd/user/"
 
-  cd "$confpath"
+  cd "$confpath" || return
   for f in * user/* user/*/*; do
     if [ ! -f "$f" ] && [ ! -h "$f" ]; then
       continue

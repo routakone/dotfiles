@@ -2,6 +2,7 @@
 # Shows a mail as a desktop notification. Run from ~/.forward.
 set -eu
 #exec 2>&1
+# shellcheck disable=SC2154 # err is set in the trap itself
 trap 'err=$?; if [ $err -gt 0 ]; then echo error $err; fi' 0
 
 # Only the headers. All of the mail is read: postfix is not to see a broken pipe.

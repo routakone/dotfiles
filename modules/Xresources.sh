@@ -3,6 +3,7 @@
 
 install_module() {
   # Ubuntu does not use cpp
+  # shellcheck disable=SC2154 # modbase is of init.sh
   xresgen=$modbase/Xresources/Xresources
   xres=$L_GEN_DIR/home/Xresources
   # Generate aside and rename: ~/.Xresources is a link to $xres, so a failing cpp

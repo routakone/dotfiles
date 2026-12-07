@@ -4,6 +4,7 @@ set -eu
 # The card of the display, the one gamecap records: displaydevice of
 # screencap.conf, card1 without it.
 displaydevice=1
+# shellcheck source=/dev/null
 [ ! -f ~/.config/screencap.conf ] || . ~/.config/screencap.conf
 
 ffmpeg \

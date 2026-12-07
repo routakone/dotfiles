@@ -51,6 +51,12 @@ After an update that removed a submodule, `./cleanup.sh` removes what git leaves
 of it: its directory, its section in `.git/config` and its clone in
 `.git/modules`. It asks about each.
 
+# Checks
+
+`make check` runs shellcheck on the shell scripts, parses the zsh, python and
+lua files, loads the configuration of tmux into a server of its own and
+compares `.SRCINFO` with its `PKGBUILD`. See `scripts/check.sh`.
+
 # Modules
 
 What linking does not cover is done by `modules/<name>.sh`: each defines

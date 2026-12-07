@@ -25,7 +25,7 @@
 
 echo
 echo Table for 16-color terminal escape sequences.
-echo Replace ESC with \\033 in bash.
+printf '%s\n' 'Replace ESC with \033 in bash.'
 echo
 echo "Background | Foreground colors"
 echo "----------------------------------------------------------------------"

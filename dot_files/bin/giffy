@@ -147,6 +147,8 @@ echo "$filterstr"
 
 # https://askubuntu.com/questions/648603/how-to-create-an-animated-gif-from-mp4-video-via-command-line
 # https://superuser.com/questions/1608327/ffmpeg-boomerang-effect-to-gif
+# final_delay is an option with its value, or nothing
+# shellcheck disable=SC2086
 ffmpeg \
   "$@" \
   -filter_complex "$filterstr" \

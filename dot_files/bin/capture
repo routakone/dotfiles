@@ -1,7 +1,10 @@
 #!/bin/bash
 set -eu
 
+# shellcheck source=/dev/null
 . ~/.config/capture.conf
+# what capture.conf has to set, besides vaapidev or, for nvidia, cudadev
+: "${videodelay:?}" "${framerate:?}" "${resolution:?}" "${audiodevice:?}"
 
 # av1 gives 1082 resolution and bad decoding performance
 # h264 gives smaller size and is slower eg better encoding
@@ -54,7 +57,7 @@ if [ "$type_" = nvidia ]; then
   codec=${codec:-hevc_nvenc}
 
   ffmpeg -hide_banner \
-    -init_hw_device cuda=foo:$cudadev -hwaccel_output_format cuda -hwaccel cuda \
+    -init_hw_device cuda=foo:"${cudadev:?}" -hwaccel_output_format cuda -hwaccel cuda \
     -hwaccel_device foo -itsoffset "$videodelay" -f v4l2 -framerate "$framerate" -input_format mjpeg -video_size "$resolution" -i /dev/video0 \
     -f pulse -ac 2 -acodec pcm_s32le -i "$audiodevice" \
     -ss 1 -an -vf 'scale_cuda=w=1280:h=720:format=nv12,hwdownload,format=nv12' -f nut -c:v rawvideo - \
@@ -66,7 +69,7 @@ else
 
   # TODO try buffer_size for pulse format
   ffmpeg -hide_banner \
-    -init_hw_device vaapi=foo:$vaapidev -hwaccel_output_format vaapi -hwaccel vaapi \
+    -init_hw_device vaapi=foo:"${vaapidev:?}" -hwaccel_output_format vaapi -hwaccel vaapi \
     -hwaccel_device foo -itsoffset "$videodelay" -f v4l2 -framerate "$framerate" -input_format mjpeg -video_size "$resolution" -i /dev/video0 \
     -f pulse -ac 2 -acodec pcm_s32le -i "$audiodevice" \
     -ss 1 -an -vf 'scale_vaapi=w=1280:h=720:format=nv12,hwdownload,format=nv12' -f nut -c:v rawvideo - \

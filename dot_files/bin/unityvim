@@ -2,8 +2,7 @@
 set -u
 line=$1
 shift
-nvr --nostart --servername unity --remote-tab-silent --remote-send "${line}G" -- "$@"
-if [ $? != 0 ]; then
+if ! nvr --nostart --servername unity --remote-tab-silent --remote-send "${line}G" -- "$@"; then
   echo starting new server
   tmux -L "awesome_$DISPLAY" new-window nvr --servername unity --remote-tab-silent --remote-send "${line}G" -- "$@"
 fi

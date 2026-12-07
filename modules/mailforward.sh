@@ -3,7 +3,8 @@
 
 # Mail to the user is kept and shown as a desktop notification.
 install_module() {
-  local "confpath=$modbase/mailforward"
+  # shellcheck disable=SC2154 # modbase is of init.sh
+  local confpath="$modbase/mailforward"
   if [ "${skip_mailforward:-}" = 1 ]; then
     warn skipping
     return 0

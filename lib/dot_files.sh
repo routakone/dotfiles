@@ -6,10 +6,9 @@ set -eu
 
 # The base directories are not created without telling
 make_basedir() {
-  local ans
   [ -d "$1" ] && return 0
   msg "Creating $1"
-  [ -n "${BATCH:-}" ] || read -rp"press key to continue" ans
+  [ -n "${BATCH:-}" ] || read -rp"press key to continue" _
   mkdir -p -- "$1"
 }
 
@@ -42,8 +41,11 @@ get_installpath() {
   fi
 }
 
+# read by confirm of install.sh
+# shellcheck disable=SC2034
 OPT_FORCE=false
 if [ "$1" = --force ]; then
+  # shellcheck disable=SC2034
   OPT_FORCE=true
   shift
 fi
