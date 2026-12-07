@@ -1,8 +1,12 @@
 #!/bin/sh
+# Plays in mpv the page that the browser visited last.
 set -eu
 
 [ -f ~/.chromium_video ] && read -r profile < ~/.chromium_video || profile=Default
+
+# A copy: the browser keeps its database locked while it runs.
 tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' 0
 
 places=$tmp/History
 if [ -d ~/.config/google-chrome ]; then
@@ -11,7 +15,13 @@ else
   cp ~/.config/chromium/"$profile"/History "$places"
 fi
 
-last_url=$(sqlite3 "$places" 'select url from urls ORDER BY last_visit_time DESC LIMIT 1')
+# Not the hidden ones: those are not pages that were open in a tab.
+last_url=$(sqlite3 "$places" 'select url from urls where hidden = 0 ORDER BY last_visit_time DESC LIMIT 1')
+# exec leaves no shell to run the trap
 rm -rf "$tmp"
+if [ -z "$last_url" ]; then
+  echo "no visited page in the history of the profile $profile" >&2
+  exit 1
+fi
 #exec youm "$last_url"
 exec mpv "$last_url"

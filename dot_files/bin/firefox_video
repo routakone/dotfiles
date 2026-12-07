@@ -18,12 +18,21 @@ if [ -z "$places" ]; then
   exit 1
 fi
 
+# A copy: the browser keeps its database locked while it runs.
 tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' 0
 cp "$places" "$tmp"/places.sqlite
 # While the browser runs, the newest visits are only in the write-ahead log.
 [ ! -f "$places"-wal ] || cp "$places"-wal "$tmp"/places.sqlite-wal
 
-last_url=$(sqlite3 "$tmp"/places.sqlite 'select a.url from moz_places a, moz_historyvisits b where a.id=b.place_id ORDER BY b.visit_date DESC LIMIT 1')
+# Not the hidden ones: those are what a frame of a page loaded and where a
+# redirect came from, and not the page that was open in a tab.
+last_url=$(sqlite3 "$tmp"/places.sqlite 'select a.url from moz_places a, moz_historyvisits b where a.id=b.place_id and a.hidden=0 ORDER BY b.visit_date DESC LIMIT 1')
+# exec leaves no shell to run the trap
 rm -rf "$tmp"
+if [ -z "$last_url" ]; then
+  echo "no visited page in the history of the profile $profile" >&2
+  exit 1
+fi
 #exec youm "$last_url"
 exec mpv "$last_url"
