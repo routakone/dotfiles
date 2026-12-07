@@ -67,6 +67,8 @@ optdepends=(
   alsa-utils alsa-plugins
   xdotool
   xorg-server xorg-xinit
+  # xinitrc: keyboard layouts, and the idle time before the lock
+  xorg-setxkbmap xorg-xset
   xss-lock xsecurelock
   # screenshot, bound to Print in awesome
   imagemagick xclip

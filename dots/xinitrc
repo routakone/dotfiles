@@ -43,6 +43,12 @@ tmux -L "awesome_${DISPLAY}" new-session -s keepalive -d || true
 #systemctl --user start "tmux@${DISPLAY}.service"
 
 [ -f ~/.xinitrc.local ] && . ~/.xinitrc.local
+
+# Ten minutes of idle time, then the dimmer for five seconds, then the lock:
+# with -n, xss-lock starts the locker only after the second number, the cycle,
+# which is ten minutes more unless set.
+xset s 600 5 || log warning "xset failed, the screen locks ten minutes later"
+
 # No restart handling but these need to be in systemd session and processes
 # started by systemd --user are not.
 # Also it should be that session services are in hidepid group
