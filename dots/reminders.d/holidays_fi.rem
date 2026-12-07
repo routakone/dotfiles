@@ -1,8 +1,8 @@
 ; TOPRIV
 
 ; Found in Suomi.rem
-REM Sun Nov 8 +[my_warn] MSG %"%"Isänpäivä %b on %a
-REM May 1 +[my_warn] MSG Vappu %b
-#REM Sun Mar 22 *7 +7 SATISFY [trigdate() < Apr 25 Pääsiäisriski %b on %a
+REM Sun Nov 8 +[my_warn] MSG %"%"Isänpäivä %b %a
+REM May 1 +[my_warn] MSG %"%"Vappu %b
+#REM Sun Mar 22 *7 +7 SATISFY [trigdate() < Apr 25 Pääsiäisriski %b %a
 
 ; vim: ft=remind

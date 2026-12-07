@@ -123,8 +123,8 @@ REM Dec 28 CAL Viatt. lasten p.
 #MYMOD
 # Maaliskuun ja lokakuun viimeinen sunnuntai. --7 eikä -7, joka ei laske
 # OMIT-päiviä: pääsiäisen osuessa väliin se antaisi lauantain.
-REM Sun Apr 1 --7 +[my_warn] AT 3.00 MSG %"Kesäaika alkaa.%" %b on %a %2
-REM Sun Nov 1 --7 +[my_warn] At 4.00 MSG %"Kesäaika päättyy.%" %b on %a %2
+REM Sun Apr 1 --7 +[my_warn] AT 3.00 MSG %"Kesäaika alkaa.%" %b %a %2
+REM Sun Nov 1 --7 +[my_warn] At 4.00 MSG %"Kesäaika päättyy.%" %b %a %2
 
 # Kuun vaiheet
 REM [trigger(moondate(0))] SPECIAL MOON 0

@@ -1,4 +1,4 @@
-REM Sun May 8 +[my_warn] MSG %"Mother's day%" %b on %a
-REM [trigger(easterdate($Uy))] +[my_warn] MSG %"Easter%" %b on %a
+REM Sun May 8 +[my_warn] MSG %"Mother's day%" %b %a
+REM [trigger(easterdate($Uy))] +[my_warn] MSG %"Easter%" %b %a
 
 ; vim: ft=remind
