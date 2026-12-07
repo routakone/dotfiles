@@ -48,6 +48,13 @@ exec swayidle -w \
 # for the service before it sends one.
 exec mako
 
+### X resources
+#
+# For the programs of Xwayland, e.g. the colours of xterm and nsxiv. In X they
+# are loaded by xinitrc and in GNOME by /etc/xdg/Xwayland-session.d, and here
+# by nothing else. -nocpp: the Xresources module ran cpp when it made the file.
+exec [ ! -r ~/.Xresources ] || xrdb -merge -nocpp ~/.Xresources
+
 ### Input configuration
 #
 # Example configuration:
