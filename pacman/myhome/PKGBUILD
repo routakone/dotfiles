@@ -2,17 +2,16 @@
 
 pkgname=myhome
 pkgver=0.5
-pkgrel=12
+pkgrel=13
 pkgdesc='My cli utils'
 url="https://github.com/routakone/dotfiles.git"
 arch=('any')
 license=('Apache-2.0')
-# Not in the official repositories, see README. In the AUR: byobu,
+# Not in the official repositories, see README. In the AUR:
 # vim-language-server, voikko-fi, voikko-libreoffice and xaskpass. My own, in
 # neither: shlib and network-hardening.
 depends=(
   bat
-  byobu
   fd
   fzf
   git
@@ -52,8 +51,7 @@ depends=(
   wl-clipboard fwupd bluez-utils
   firefox
   libnotify
-  # python-pyinotify: mpvrand
-  mpv python-pyinotify
+  mpv
   noto-fonts noto-fonts-emoji otf-ipafont
   # the terminal font of alacritty.toml, and the Nerd symbols for it and for the
   # symbol_map of kitty.conf: no patched font
