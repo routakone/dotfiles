@@ -2,7 +2,7 @@
 
 pkgname=myhome
 pkgver=0.5
-pkgrel=10
+pkgrel=11
 pkgdesc='My cli utils'
 url="https://github.com/routakone/dotfiles.git"
 arch=('any')
@@ -63,6 +63,8 @@ depends=(
 optdepends=(
   chromium
   awesome
+  # the volume widget of rc.lua: amixer -D pulse
+  alsa-utils alsa-plugins
   xdotool
   xorg-server xorg-xinit
   xss-lock xsecurelock

@@ -1,7 +1,7 @@
 pkgbase = myhome
 	pkgdesc = My cli utils
 	pkgver = 0.5
-	pkgrel = 10
+	pkgrel = 11
 	url = https://github.com/routakone/dotfiles.git
 	install = myhome.install
 	arch = any
@@ -62,6 +62,8 @@ pkgbase = myhome
 	depends = voikko-libreoffice
 	optdepends = chromium
 	optdepends = awesome
+	optdepends = alsa-utils
+	optdepends = alsa-plugins
 	optdepends = xdotool
 	optdepends = xorg-server
 	optdepends = xorg-xinit

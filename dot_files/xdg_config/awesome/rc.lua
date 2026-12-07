@@ -67,11 +67,12 @@ beautiful.titlebar_bg_normal = nil
 
 
 -- after beautiful init:
+-- The widget reads and steps the volume with amixer -D pulse, which is all it
+-- can: alsa-utils, and alsa-plugins for the pulse device. Only the command
+-- that mutes can be given.
 local volume_widget = volume({
-  type = 'arc',
-  tog_volume_cmd = 'pactl set-sink-mute @DEFAULT_SINK@ toggle',
-  inc_volume_cmd = 'pactl set-sink-volume @DEFAULT_SINK@ +5%',
-  dec_volume_cmd = 'pactl set-sink-volume @DEFAULT_SINK@ -5%',
+  widget_type = 'arc',
+  toggle_cmd = 'pactl set-sink-mute @DEFAULT_SINK@ toggle',
 })
 
 revelation.init()
