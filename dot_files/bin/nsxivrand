@@ -20,10 +20,21 @@ while [ $# -gt 0 ]; do
   [ $b = 1 ] && break
 done
 
+case "$depth" in
+  *[!0-9]* | 0)
+    echo "${0##*/}: -d takes a number from 1 up" >&2
+    exit 2
+    ;;
+esac
+
 [ "$#" -eq 0 ] && set -- "$PWD"
 
+# Absolute paths for nsxiv. -s: only joined to the current directory, so the
+# links in them are kept and a path that is not there stays what it was for
+# find to complain about. Put together from cd, dirname and basename,
+# "typo/etc" became /etc, which was then searched.
 for a; do
-  p=$(cd "$(dirname "$a")" && pwd)/$(basename "$a")
+  p=$(realpath -s -- "$a")
   set -- "$@" "$p"
   shift
 done
@@ -31,7 +42,8 @@ done
 what='jpe?g|png|bmp|gif|tiff|avif|webp'
 
 findem() {
-  find -H "$@" -type f -regextype posix-egrep -iregex ".+\\.($what)\$"
+  find -H "$@" ${depth:+-maxdepth "$depth"} -type f \
+    -regextype posix-egrep -iregex ".+\\.($what)\$"
 }
 
 sort_created() {
@@ -50,21 +62,19 @@ _findlatest() {
 
 findlatest() {
   local ent
-  if [ "$depth" = 1 ]; then
-    LC_ALL=C find -H "$@" -mindepth 1 -maxdepth 1 -type f -regextype posix-egrep -iregex \
-      ".+\\.($what)\$" -printf '%C@ %T@ %p\0' | \
-      sort_created | sed -z 's/^[^ ]* [^ ]* //'
-  else
-    _findlatest "$@" | while read -r -d $'\0' ent; do
-      if [ -d "$ent" ]; then
-        LC_ALL=C find -H "$ent" -type f -regextype posix-egrep -iregex \
-          ".+\\.($what)\$" -printf '%C@ %T@ %p\0' | \
-          sort_created | sed -z 's/^[^ ]* [^ ]* //'
-      else
-        printf %s\\n "$ent"
-      fi
-    done
-  fi
+  # IFS=: read would drop the space at the end of a directory name
+  _findlatest "$@" | while IFS= read -r -d '' ent; do
+    if [ -d "$ent" ]; then
+      # The directory is one level of -d itself. With -d 1 nothing is found
+      # in it, which leaves the files of the top level.
+      LC_ALL=C find -H "$ent" ${depth:+-maxdepth "$((depth - 1))"} -type f \
+        -regextype posix-egrep -iregex ".+\\.($what)\$" \
+        -printf '%C@ %T@ %p\0' | \
+        sort_created | sed -z 's/^[^ ]* [^ ]* //'
+    else
+      printf '%s\0' "$ent"
+    fi
+  done
 }
 
 myname=$(basename "$0")
@@ -72,8 +82,7 @@ if [ "$myname" = nsxivrand ] ;then
   if [ $list_only = 1 ]; then
     findem "$@"
   else
-    #use m3u to sue security features disabled by --playlist
-    findem "$@" | sort -R | nsxiv -iop
+    findem "$@" | shuf | nsxiv -iop
   fi
 elif [ "$myname" = sxivlatest ]; then
   if [ $list_only = 1 ]; then
@@ -81,4 +90,8 @@ elif [ "$myname" = sxivlatest ]; then
   else
     findlatest "$@" | tr '\0' '\n' | nsxiv -iop
   fi
+else
+  # the name picks what is done
+  echo "$myname: run me as nsxivrand or as sxivlatest" >&2
+  exit 2
 fi
