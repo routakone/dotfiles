@@ -1,0 +1,10 @@
+#!/bin/sh
+# Run by git before it makes a commit, which is not made when this fails:
+# "make check" has to pass. It checks the files as they are in the working
+# tree, so also the changes that are not staged. A commit without it:
+#   git commit --no-verify
+# init.sh takes these hooks into use by pointing core.hooksPath here.
+set -eu
+
+# git runs a hook in the top directory of the working tree
+exec scripts/check.sh

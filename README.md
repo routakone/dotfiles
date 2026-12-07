@@ -57,6 +57,10 @@ of it: its directory, its section in `.git/config` and its clone in
 lua files, loads the configuration of tmux into a server of its own and
 compares `.SRCINFO` with its `PKGBUILD`. See `scripts/check.sh`.
 
+It is also the `pre-commit` hook of `scripts/hooks`, which `init.sh` takes into
+use, so a commit is not made when a check fails. `git commit --no-verify` makes
+one without it.
+
 # Modules
 
 What linking does not cover is done by `modules/<name>.sh`: each defines

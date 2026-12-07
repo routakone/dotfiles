@@ -142,4 +142,10 @@ bash ${debug:+-x} "$L_LIB_PATH"/dot_files.sh "${dotargs[@]}" "$L_GIT_ROOT"/dots_
 
 prune_stale_links
 
+# The hooks of scripts/hooks, e.g. "make check" before a commit. Those of
+# .git/hooks are not in the repository, so they would be on one machine only.
+if [ -e "$L_GIT_ROOT"/.git ]; then
+  git -C "$L_GIT_ROOT" config core.hooksPath scripts/hooks
+fi
+
 [ -z "$g_failed_modules" ] || error "failed modules: $g_failed_modules"
