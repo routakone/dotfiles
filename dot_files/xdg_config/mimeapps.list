@@ -1,6 +1,9 @@
 [Default Applications]
 application/pdf=org.pwmt.zathura.desktop
 text/plain=terminalnvim.desktop
+text/html=chromium.desktop
+x-scheme-handler/http=chromium.desktop
+x-scheme-handler/https=chromium.desktop
 image/jpeg=nsxiv.desktop
 image/png=nsxiv.desktop
 image/tiff=nsxiv.desktop
@@ -8,4 +11,8 @@ image/gif=nsxiv.desktop
 image/webp=nsxiv.desktop
 image/avif=nsxiv.desktop
 image/bmp=nsxiv.desktop
+application/xhtml+xml=chromium.desktop
+x-scheme-handler/about=chromium.desktop
+x-scheme-handler/unknown=chromium.desktop
 x-scheme-handler/claude-cli=claude-code-url-handler.desktop
+x-scheme-handler/mailto=chromium.desktop
