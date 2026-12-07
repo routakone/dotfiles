@@ -83,6 +83,9 @@ input type:keyboard {
     # Lock the screen, as in awesome
     bindsym Control+Shift+l exec $lock
 
+    # A dragged area into a file and onto the clipboard, as in awesome
+    bindsym Print exec screenshot
+
     # Switch the keyboard layout, as in awesome
     bindsym $mod+space input type:keyboard xkb_switch_layout next
 

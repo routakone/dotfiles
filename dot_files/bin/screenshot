@@ -1,5 +1,9 @@
 #!/bin/sh
 set -eu
+
+# A part of the screen into a file and onto the clipboard. Bound to Print in
+# awesome and in sway.
+
 # not /tmp: a predictable name there can be pre-created by another user
 tmpdir=$XDG_RUNTIME_DIR/screenshot
 # shellcheck disable=SC2174 # the directories above it are there already
@@ -8,7 +12,25 @@ d=$(date +%F)
 count=$(find "$tmpdir" -maxdepth 1 -type f -name '*.png' -printf x | wc -c)
 count=$((count + 1))
 tmpfile=$(mktemp --tmpdir="$tmpdir" "${d}-${count}-XXXXXXXXXXXXXX.png")
+
+# mktemp made the file: not left there empty when the selection is cancelled
+# or the program is missing
+cleanup() {
+  [ -s "$tmpfile" ] || rm -f -- "$tmpfile"
+}
+trap cleanup 0
+
 # Save first: when piped through tee, a missing xclip left an empty file.
-import "png:$tmpfile"
-echo "screenshot saved to $tmpfile"
-xclip -selection clipboard -t image/png < "$tmpfile"
+if [ -n "${WAYLAND_DISPLAY:-}" ]; then
+  # The area is dragged with slurp, Escape cancels. For sway and the like:
+  # the compositor of GNOME does not let grim read the screen, and GNOME has
+  # its own screenshots on Print.
+  area=$(slurp)
+  grim -g "$area" "$tmpfile"
+  echo "screenshot saved to $tmpfile"
+  wl-copy -t image/png < "$tmpfile"
+else
+  import "png:$tmpfile"
+  echo "screenshot saved to $tmpfile"
+  xclip -selection clipboard -t image/png < "$tmpfile"
+fi
