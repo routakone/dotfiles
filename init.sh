@@ -48,10 +48,11 @@ done
 # Remove the links into this checkout whose target is gone, that is, what was
 # removed or renamed here. Looks where the links are made file by file. Of the
 # home directory that is its top level and the directories that have files
-# here: all of it would take too long. So a directory removed from home/ keeps
-# its links.
+# here: all of it would take too long. Those directories are written down, and
+# the next run looks into the ones of this run too: without that a directory
+# removed from home/ would keep its links, as ~/.byobu did.
 prune_stale_links() {
-  local root d link tops=()
+  local root d link tops=() list=$L_GEN_DIR/home.linked
   root=$(readlink -m -- "$L_GIT_ROOT")
   for d in "$L_GIT_ROOT"/dot_files/home/*/ "$L_GEN_DIR"/home/*/; do
     [ -d "$d" ] || continue
@@ -65,20 +66,33 @@ prune_stale_links() {
   done
   {
     find "$L_HOME" -maxdepth 1 -xtype l -print0
-    # The image layers of podman are most of the files under the data directory
-    # and no link is made into them. -type l first, as it is answered from the
-    # directory entry: -xtype alone stats every file.
-    find "$L_XDG_CONFIG" "$L_XDG_DATA" "$L_USER_BINARIES" "${tops[@]}" \
-      -xdev -path "$L_XDG_DATA/containers" -prune -o \
-      -type l -xtype l -print0 2> /dev/null || true
+    # sort -u: a directory is in both lists unless it was added or removed
+    {
+      printf '%s\n' "$L_XDG_CONFIG" "$L_XDG_DATA" "$L_USER_BINARIES" "${tops[@]}"
+      [ ! -e "$list" ] || cat -- "$list"
+    } | sort -u | while IFS= read -r d; do
+      [ -d "$d" ] || continue
+      # The image layers of podman are most of the files under the data
+      # directory and no link is made into them. -type l first, as it is
+      # answered from the directory entry: -xtype alone stats every file.
+      find "$d" -xdev -path "$L_XDG_DATA/containers" -prune -o \
+        -type l -xtype l -print0 2> /dev/null || true
+    done
   } | while IFS= read -r -d '' link; do
     case "$(readlink -m -- "$link")" in
       "$root"/*)
+        # found twice, where one of the directories is inside another
+        [ -h "$link" ] || continue
         msg "Removing stale link: $link"
         rm -- "$link"
         ;;
     esac
   done
+  if [ ${#tops[@]} -gt 0 ]; then
+    printf '%s\n' "${tops[@]}" > "$list"
+  else
+    : > "$list"
+  fi
 }
 
 
