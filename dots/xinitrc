@@ -44,6 +44,12 @@ tmux -L "awesome_${DISPLAY}" new-session -s keepalive -d || true
 
 [ -f ~/.xinitrc.local ] && . ~/.xinitrc.local
 
+# The opacity that rc.lua gives the windows shows only with a compositor. Where
+# one is installed; a second one, started above, only says so and exits.
+if command -v picom > /dev/null; then
+  picom &
+fi
+
 # Ten minutes of idle time, then the dimmer for five seconds, then the lock:
 # with -n, xss-lock starts the locker only after the second number, the cycle,
 # which is ten minutes more unless set.

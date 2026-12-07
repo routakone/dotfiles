@@ -65,6 +65,8 @@ optdepends=(
   awesome
   # the volume widget of rc.lua: amixer -D pulse
   alsa-utils alsa-plugins
+  # the opacity of rc.lua, started by xinitrc
+  picom
   xdotool
   xorg-server xorg-xinit
   # xinitrc: keyboard layouts, and the idle time before the lock

@@ -64,6 +64,7 @@ pkgbase = myhome
 	optdepends = awesome
 	optdepends = alsa-utils
 	optdepends = alsa-plugins
+	optdepends = picom
 	optdepends = xdotool
 	optdepends = xorg-server
 	optdepends = xorg-xinit
