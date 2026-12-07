@@ -69,7 +69,7 @@ optdepends=(
   picom
   xdotool
   xorg-server xorg-xinit
-  # xinitrc: keyboard layouts, and the idle time before the lock
+  # xinitrc: keyboard layouts, and the times of enable_screensaver
   xorg-setxkbmap xorg-xset
   xss-lock xsecurelock
   # screenshot, bound to Print in awesome

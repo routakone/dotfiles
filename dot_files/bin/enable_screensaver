@@ -1,6 +1,11 @@
 #!/bin/sh
 set -eu
 
-xset s on
+# The times of the X session: xinitrc sets them with this.
+#
+# Ten minutes of idle time, then the dimmer for five seconds, then the lock:
+# with -n, xss-lock starts the locker only after the second number, the cycle.
+# Not "xset s on": that is the defaults of the server, a cycle of ten minutes.
+xset s 600 5
 xset s blank
 xset +dpms

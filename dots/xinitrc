@@ -50,10 +50,9 @@ if command -v picom > /dev/null; then
   picom &
 fi
 
-# Ten minutes of idle time, then the dimmer for five seconds, then the lock:
-# with -n, xss-lock starts the locker only after the second number, the cycle,
-# which is ten minutes more unless set.
-xset s 600 5 || log warning "xset failed, the screen locks ten minutes later"
+# The idle time before the dimmer and the lock.
+# Without it the lock comes ten minutes after the dimmer.
+enable_screensaver || log warning "enable_screensaver failed, the screen locks late"
 
 # No restart handling but these need to be in systemd session and processes
 # started by systemd --user are not.
