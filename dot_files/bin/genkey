@@ -1,7 +1,6 @@
 #!/bin/sh
+# usage: genkey <file> <bytes>     writes that many random bytes to the file
 set -eu
 out=$1
 size=$2
-bs=4096
-# TODO maybe head works alone?
-dd bs=$bs count=$((size / bs + 1)) if=/dev/random iflag=fullblock | head -c "$size" > "$out"
+head -c "$size" /dev/random > "$out"
