@@ -375,6 +375,9 @@ class Transfer:
         self.responses = 0
         self.mpv_outbuf = b''
         self.mpv_connected = True
+        # the requests of move_playing_first
+        self.pos_request = None
+        self.move_request = None
         self.readables = [mpv_socket, fdout]
         self.writables = []
         debug('transfer')
@@ -458,19 +461,52 @@ class Transfer:
         debug('found files: ' + str(self.found_files))
         self.readables.remove(fdout)
 
-        if shuffle and self.found_files % 100 != 0:
+        if shuffle and self.found_files > 0:
+            request = b''
+            if self.found_files % 100 != 0:
+                self.requests += 1
+                shufflerequest = json.dumps(
+                        {'command': ['playlist-shuffle'],
+                            'request_id': self.requests})
+                request += shufflerequest.encode() + b'\n'
+            # The file that plays went somewhere into the list with the rest,
+            # and mpv exits at the end of the list without playing what is
+            # before it. Ask where it is: move_playing_first has the answer.
             self.requests += 1
-            shufflerequest = json.dumps(
-                    {'command': ['playlist-shuffle'],
+            self.pos_request = self.requests
+            posrequest = json.dumps(
+                    {'command': ['get_property', 'playlist-pos'],
                         'request_id': self.requests})
+            request += posrequest.encode() + b'\n'
             try:
-                self.mpv_write_interruptible(
-                        mpv_socket, shufflerequest.encode() + b'\n')
+                self.mpv_write_interruptible(mpv_socket, request)
             except BrokenPipeError:
                 debug('mpv exited, broken pipe')
                 self.mpv_connected = False
             except BlockingIOError:
                 debug('end mpv write would block')
+                self.writables.append(mpv_socket)
+
+    # Moves the file that plays to the start of the shuffled list, so that all
+    # the others come after it. data is the answer to pos_request.
+    def move_playing_first(self, mpv_socket, data):
+        pos = data.get('data')
+        # nothing plays, or it is the first already
+        if data['error'] != 'success' or not isinstance(pos, int) or pos <= 0:
+            return
+        self.requests += 1
+        self.move_request = self.requests
+        request = json.dumps(
+                {'command': ['playlist-move', pos, 0],
+                    'request_id': self.requests})
+        try:
+            self.mpv_write_interruptible(mpv_socket, request.encode() + b'\n')
+        except BrokenPipeError:
+            debug('mpv exited, broken pipe')
+            self.mpv_connected = False
+        except BlockingIOError:
+            debug('move mpv write would block')
+            if mpv_socket not in self.writables:
                 self.writables.append(mpv_socket)
 
     def process_mpv_responses(self, mpv_socket):
@@ -484,7 +520,13 @@ class Transfer:
                 trace(data)
                 if 'request_id' in data:
                     self.responses += 1
-                    if data['error'] != 'success':
+                    if data['request_id'] == self.pos_request:
+                        self.move_playing_first(mpv_socket, data)
+                    elif data['request_id'] == self.move_request:
+                        # the file may have changed in between: not worth
+                        # stopping for
+                        debug('move: ' + data['error'])
+                    elif data['error'] != 'success':
                         raise RuntimeError(
                                 "json command failed with: " + data['error'])
             self.mpv_in_partial = b''
