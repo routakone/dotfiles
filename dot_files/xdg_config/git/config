@@ -19,6 +19,17 @@
 	dark = true
 	# the colors of the terminal, 16 to 21 as base16-shell sets them
 	syntax-theme = base16-256
+	# The changed lines in the red and green of the terminal too. The defaults
+	# are 24-bit backgrounds made for black: on Solarized the dark green of an
+	# added line is the background itself, and delta leaves out the + and -.
+	minus-style = red
+	plus-style = green
+	# what changed inside a line
+	minus-emph-style = red reverse
+	plus-emph-style = green reverse
+	# a removed and an added empty line have no text to color
+	minus-empty-line-marker-style = normal red
+	plus-empty-line-marker-style = normal green
 
 [pull]
 	rebase = false
