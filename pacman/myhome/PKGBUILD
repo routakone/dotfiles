@@ -2,7 +2,7 @@
 
 pkgname=myhome
 pkgver=0.5
-pkgrel=11
+pkgrel=12
 pkgdesc='My cli utils'
 url="https://github.com/routakone/dotfiles.git"
 arch=('any')
@@ -22,6 +22,8 @@ depends=(
   mutt
   remind
   ripgrep
+  # move of zsh/commands.zsh
+  rsync
   tmux
   unzip
   wget

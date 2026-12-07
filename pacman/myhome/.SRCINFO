@@ -1,7 +1,7 @@
 pkgbase = myhome
 	pkgdesc = My cli utils
 	pkgver = 0.5
-	pkgrel = 11
+	pkgrel = 12
 	url = https://github.com/routakone/dotfiles.git
 	install = myhome.install
 	arch = any
@@ -17,6 +17,7 @@ pkgbase = myhome
 	depends = mutt
 	depends = remind
 	depends = ripgrep
+	depends = rsync
 	depends = tmux
 	depends = unzip
 	depends = wget
