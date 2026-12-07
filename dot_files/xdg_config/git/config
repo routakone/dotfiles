@@ -1,5 +1,7 @@
 [commit]
 	gpgSign = true
+	# the diff under the message in the editor
+	verbose = true
 
 [core]
 	excludesfile = ~/.cvsignore
@@ -37,8 +39,27 @@
 	autocorrect = prompt
 
 [rebase]
-	# for the commits of the fixup alias
+	# for the commits of the fixup alias and of git absorb, which finds for
+	# each staged change the commit to fix up
 	autoSquash = true
+	# the branches that point into the rebased commits follow them. Git 2.38.
+	updateRefs = true
+
+[rerere]
+	# a conflict resolved once is resolved the same way the next time
+	enabled = true
+
+[fetch]
+	# drop the remote-tracking branches that are gone from the remote
+	prune = true
+
+[branch]
+	# the list with the latest commit first
+	sort = -committerdate
+
+[push]
+	# a new branch needs no --set-upstream. Git 2.37.
+	autoSetupRemote = true
 
 [grep]
 	lineNumber = true
@@ -60,8 +81,6 @@
 
 	# http://stackoverflow.com/questions/224687/git-find-duplicate-blobs-files-in-this-tree/8408640#8408640
 	dupes = !"git ls-tree -r HEAD | cut -c 13- | sort | uniq -D -w 40"
-
-	batdiff =  "!git diff --name-only --diff-filter=d | xargs bat --diff"
 
 	ff = merge --ff-only
 	fixup = "!f() { rev=$1; shift; git commit --fixup=\"$rev\" \"$@\"; }; f"
