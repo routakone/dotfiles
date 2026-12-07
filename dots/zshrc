@@ -18,7 +18,8 @@ fi
 # otherwise be left without LS_COLORS, which also colours the completion lists.
 eval $(dircolors -b)
 
-if [[ $TERM == *-256color || $TERM == *-kitty ]] && [[ -z $TMUX ]] && [[ -z $STY ]]; then
+# Not kitty and alacritty: they have the same colours in their configuration.
+if [[ $TERM == *-256color ]] && [[ -z $TMUX ]] && [[ -z $STY ]]; then
   echo "Setting solarized dark base16 256colors"
   source $HOME/.zsh/data/base16-shell/scripts/base16-solarized-dark.sh
 fi
