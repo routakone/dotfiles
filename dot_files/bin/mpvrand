@@ -5,8 +5,6 @@ import socket
 import json
 import subprocess
 import sys
-import pyinotify
-from tempfile import TemporaryDirectory
 import os
 import select
 from os import O_NONBLOCK
@@ -42,60 +40,22 @@ class MpvSocket():
 
 
 class Mpv():
+    # mpv talks over one end of a socket pair that it inherits, and this
+    # process has the other. No socket in the file system to wait for, and mpv
+    # quits when this end is closed.
     def __init__(self):
-        sockdir = TemporaryDirectory(prefix='mpvsocket')
-        sockname = 'mpvsocket'
-        sockpath = sockdir.name + '/' + sockname
-        debug(sockpath)
-        wm = pyinotify.WatchManager()
-        mask = pyinotify.IN_CREATE
-        class EventHandler(pyinotify.ProcessEvent):
-            waiting = True
-            def process_IN_CREATE(self, event):
-                if event.name == sockname:
-                    debug("socket appeared")
-                    self.waiting = False
-                else:
-                    info("unknown event: filename: {}".format(
-                        event.pathname))
-        self.handler = EventHandler()
-        ino = pyinotify.Notifier(wm, self.handler, timeout=3000)
-        wm.add_watch(sockdir.name, mask)
-
-        self.process = subprocess.Popen(
-                ['mpv', '--idle=once', '--input-ipc-server=' + sockpath])
-
-        self.sockdir = sockdir
-        self.sockname = sockname
-        self.sockpath = sockpath
-        self.ino = ino
-
-    def _wait_socket(self):
-        while self.handler.waiting and self.ino.check_events(timeout=3000):
-            self.ino.read_events()
-            self.ino.process_events()
-
-        self.ino = None
-        if self.handler.waiting:
-            raise RuntimeError('timeout')
+        ours, theirs = socket.socketpair()
+        with theirs:
+            self.process = subprocess.Popen(
+                    ['mpv', '--idle=once',
+                     '--input-ipc-client=fd://' + str(theirs.fileno())],
+                    pass_fds=[theirs.fileno()])
+        ours.setblocking(False)
+        self.socket = ours
 
     def connect(self):
-        self._wait_socket()
-        mpvsocket = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
-        mpvsocket.setblocking(False)
-        debug('connecting')
-        attempts = 0
-        while True:
-            try:
-                attempts += 1
-                mpvsocket.connect(self.sockpath)
-            except ConnectionRefusedError:
-                continue
-            break
-        debug('succeeded after ' + str(attempts) + ' attempts')
-
         s = MpvSocket()
-        s.socket = mpvsocket
+        s.socket = self.socket
         s.buf = BufferedInput(s.socket.recv, b'\n', 1024)
         return s
 
@@ -616,9 +576,16 @@ def main():
                 debug('mpv closed before fd')
                 fd.terminate()
 
-            debug('closing connection')
-            # TODO need to empty the buf after this?
-            mpv_socket.socket.shutdown(socket.SHUT_RDWR)
+            # mpv plays on, and quits when the connection is closed: keep it
+            # until mpv closes its end. What it sends meanwhile, the events of
+            # each file, is read so that it never has to wait for room.
+            debug('waiting for mpv to close the connection')
+            mpv_socket.socket.setblocking(True)
+            try:
+                while mpv_socket.socket.recv(65536):
+                    pass
+            except ConnectionError:
+                pass
             mpv_socket.socket.close()
 
         except Exception:
