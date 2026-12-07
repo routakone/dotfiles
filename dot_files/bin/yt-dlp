@@ -1,11 +1,16 @@
 #!/bin/sh
 set -eu
 
-if [ -n "${is_sleep_inhibited:-}" ]; then
-  exec /usr/bin/yt-dlp ${YT_DLP_ARGS:-} "$@"
-fi
-if [ "${DESKTOP_SESSION:-}" = gnome ]; then
+# No suspend while a download runs. The lock is one of logind, so it holds in
+# every session and not only in that of GNOME. Taken once: stream-dlp has it
+# already when it runs this. Without logind, as in a container, there is no
+# lock to take and nothing to keep from.
+if [ -z "${is_sleep_inhibited:-}" ] &&
+    systemd-inhibit --what=sleep true 2> /dev/null; then
   export is_sleep_inhibited=1
-  exec gnome-session-inhibit --app-id yt-dlp --reason dling --inhibit suspend yt-dlp "$@"
+  # shellcheck disable=SC2086 # YT_DLP_ARGS is a list of arguments
+  exec systemd-inhibit --what=sleep --who=yt-dlp --why=downloading \
+    /usr/bin/yt-dlp ${YT_DLP_ARGS:-} "$@"
 fi
+# shellcheck disable=SC2086
 exec /usr/bin/yt-dlp ${YT_DLP_ARGS:-} "$@"

@@ -3,10 +3,12 @@ set -eu
 
 trap 'echo "got sigint"; exit 0' INT
 
-# like the yt-dlp wrapper: gnome-session-inhibit only works in a GNOME session
-if [ -z "${is_sleep_inhibited:-}" ] && [ "${DESKTOP_SESSION:-}" = gnome ]; then
+# No suspend between the downloads either: the lock of the yt-dlp wrapper, see
+# there, taken here for all of the loop.
+if [ -z "${is_sleep_inhibited:-}" ] &&
+    systemd-inhibit --what=sleep true 2> /dev/null; then
   export is_sleep_inhibited=1
-  exec gnome-session-inhibit --app-id yt-dlp-retry --reason dling --inhibit suspend "$0" "$@"
+  exec systemd-inhibit --what=sleep --who=stream-dlp --why=downloading "$0" "$@"
 fi
 
 retriesleft=100
