@@ -24,4 +24,4 @@ if [ -z "$last_url" ]; then
   exit 1
 fi
 #exec youm "$last_url"
-exec mpv "$last_url"
+exec mpv -- "$last_url"
