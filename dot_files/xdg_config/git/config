@@ -64,6 +64,12 @@
 	# drop the remote-tracking branches that are gone from the remote
 	prune = true
 
+[transfer]
+	# Check the objects that a fetch or a push brings, and refuse the
+	# malformed ones. For an old repository that has some:
+	#   git -c fetch.fsck.<msg-id>=ignore fetch
+	fsckObjects = true
+
 [branch]
 	# the list with the latest commit first
 	sort = -committerdate
