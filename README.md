@@ -18,7 +18,7 @@ yay --build -i .
 Setup `options` first. Then
 
 ```
-gpg --receive-keys 0x8DFE60B7327D52D6
+gpg --receive-keys D47AF080A89B17BA083053B68DFE60B7327D52D6
 ```
 
 Then trust and sign the key or just trust it ultimately. Afterwards, with this
