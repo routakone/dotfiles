@@ -16,7 +16,13 @@ Host *
 
   ForwardAgent=no
   # Where there is an agent (see ~/.profile), a key is added to it when it is
-  # first used, and its passphrase is asked only once.
-  AddKeysToAgent yes
+  # first used, and its passphrase is asked only once in the eight hours that
+  # the agent keeps it: not until the logout, as with "yes".
+  AddKeysToAgent 8h
 
   IdentitiesOnly yes
+
+  # The names and addresses of the hosts are not readable in known_hosts. Only
+  # in the lines added from now on: "ssh-keygen -H" hashes the ones there. The
+  # completion of zsh has the hosts of this file and of ~/.ssh.d still.
+  HashKnownHosts yes
