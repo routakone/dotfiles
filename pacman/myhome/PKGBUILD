@@ -54,7 +54,8 @@ depends=(
   firefox
   libnotify
   mpv
-  # noto-fonts has the terminal font, Noto Sans Mono, see fontconfig/fonts.conf
+  # noto-fonts has the terminal font, Noto Sans Mono, where DejaVu Sans Mono is
+  # not installed, see fontconfig/fonts.conf
   noto-fonts noto-fonts-emoji otf-ipafont
   # the Nerd symbols for it, and for the symbol_map of kitty.conf: no patched
   # font
