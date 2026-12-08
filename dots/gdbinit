@@ -1,4 +1,3 @@
-source ~/.gdbinit-gef.py
 #set confirm on
 #set print pretty on
 #set prompt \033[32mgdb % \033[0m

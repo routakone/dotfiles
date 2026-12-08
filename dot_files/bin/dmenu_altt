@@ -1,3 +1,0 @@
-#!/bin/sh
-# grep hostname to avoid desktop elements showing on the list
-window=$(wmctrl -l | grep "$(uname -n)" | rev | cut -d' ' -f1 | uniq | rev | dmenu) && wmctrl -a "$window"

@@ -10,9 +10,6 @@
 [submodule "data/awesome-wm-widgets"]
 	path = data/awesome-wm-widgets
 	url = https://github.com/streetturtle/awesome-wm-widgets.git
-[submodule "data/gef"]
-	path = data/gef
-	url = https://github.com/hugsy/gef.git
 [submodule "data/bat-extras"]
 	path = data/bat-extras
 	url = https://github.com/eth-p/bat-extras.git
