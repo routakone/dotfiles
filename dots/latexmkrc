@@ -13,13 +13,12 @@ sub run_makeglossaries {
     my ($base_name, $path) = fileparse( $_[0] ); #handle -outdir param by splitting path and file, ...
     pushd $path; # ... cd-ing into folder first, then running makeglossaries ...
 
+    # As a list: no shell, which a quote in the name of the file would get to.
     if ( $silent ) {
-        system "makeglossaries -q '$base_name'"; #unix
-        # system "makeglossaries", "-q", "$base_name"; #windows
+        system "makeglossaries", "-q", $base_name;
     }
     else {
-        system "makeglossaries '$base_name'"; #unix
-        # system "makeglossaries", "$base_name"; #windows
+        system "makeglossaries", $base_name;
     };
 
     popd; # ... and cd-ing back again
