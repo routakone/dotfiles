@@ -9,6 +9,11 @@
 	# the diff under the message in the editor
 	verbose = true
 
+[tag]
+	# Every tag is signed: also a plain git tag <name>, which now asks for a
+	# message. A lightweight one: git tag --no-sign <name>
+	gpgSign = true
+
 [core]
 	excludesfile = ~/.cvsignore
 	# Git dies when its pager is missing, so less where delta is not installed.
