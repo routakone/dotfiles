@@ -18,19 +18,34 @@ info() {
   log_sd info "$*"
 }
 
-locker() {
-  #xset s off
-  XSECURELOCK_PASSWORD_PROMPT=time_hex XSECURELOCK_DEBUG_WINDOW_INFO=1 XSECURELOCK_FORCE_GRAB=1 XSECURELOCK_AUTH_TIMEOUT=30 XSECURELOCK_WANT_FIRST_KEYPRESS=1 XSECURELOCK_SAVER="$saver" xsecurelock &
-  local pid=$!
-  #xset s on
-  # xsecurelock has its own copy of the sleep lock and closes it once the
-  # screen is locked. Keeping ours open would delay every suspend until logind
-  # gives up waiting (InhibitDelayMaxSec).
+# xsecurelock has its own copy of the sleep lock and closes it once the screen
+# is locked. Ours is kept until then, so that a failed attempt does not let the
+# computer go to sleep before the next one, and no longer: keeping it open
+# would delay every suspend until logind gives up waiting (InhibitDelayMaxSec).
+release_sleep_lock() {
   if [ -n "${XSS_SLEEP_LOCK_FD:-}" ]; then
     exec {XSS_SLEEP_LOCK_FD}<&-
     unset XSS_SLEEP_LOCK_FD
   fi
-  wait "$pid" || return $?
+}
+# sent by xsecurelock once the screen is locked, see locker
+trap release_sleep_lock USR1
+
+locker() {
+  local pid ret=0
+  #xset s off
+  # What follows "--" is run once the screen is locked.
+  XSECURELOCK_PASSWORD_PROMPT=time_hex XSECURELOCK_FORCE_GRAB=1 XSECURELOCK_AUTH_TIMEOUT=30 XSECURELOCK_WANT_FIRST_KEYPRESS=1 XSECURELOCK_SAVER="$saver" xsecurelock -- kill -USR1 "$$" &
+  pid=$!
+  #xset s on
+  wait "$pid" || ret=$?
+  # The signal ends the wait with a status above 128 while xsecurelock still
+  # runs. Once it is gone, the status is its own.
+  while [ "$ret" -gt 128 ] && kill -0 "$pid" 2> /dev/null; do
+    ret=0
+    wait "$pid" || ret=$?
+  done
+  return "$ret"
 }
 
 #info "--- locker: $$ ---" || true
@@ -49,9 +64,14 @@ locker && exit 0
 #sleep 1
 #locker && exit 0
 
-error "locking failed - retrying in 120s" || true
-sleep 120
-locker && exit 0
+error "locking failed - retrying for 120s" || true
+# The screen is open until it locks, so try every ten seconds and not once at
+# the end. Counted and not timed: a suspend in between does not use up the
+# attempts.
+for _ in 1 2 3 4 5 6 7 8 9 10 11 12; do
+  sleep 10
+  locker && exit 0
+done
 
 error "Locking failed! Awesome will be terminated." || true
 
