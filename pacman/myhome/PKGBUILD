@@ -43,7 +43,7 @@ depends=(
   voikko-fi
 
   # alacritty: terminal of terminalnvim.desktop, sway and awesome
-  kitty alacritty
+  alacritty
 
   gdm gnome-shell-extension-appindicator
   pipewire-audio pipewire-pulse pipewire-alsa
