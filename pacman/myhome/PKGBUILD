@@ -2,7 +2,7 @@
 
 pkgname=myhome
 pkgver=0.5
-pkgrel=15
+pkgrel=16
 pkgdesc='My cli utils'
 url="https://github.com/routakone/dotfiles.git"
 arch=('any')
@@ -54,10 +54,11 @@ depends=(
   firefox
   libnotify
   mpv
+  # noto-fonts has the terminal font, Noto Sans Mono, see fontconfig/fonts.conf
   noto-fonts noto-fonts-emoji otf-ipafont
-  # the terminal font of alacritty.toml, and the Nerd symbols for it and for the
-  # symbol_map of kitty.conf: no patched font
-  adobe-source-code-pro-fonts ttf-nerd-fonts-symbols-mono
+  # the Nerd symbols for it, and for the symbol_map of kitty.conf: no patched
+  # font
+  ttf-nerd-fonts-symbols-mono
   nsxiv
   sound-theme-freedesktop
   yt-dlp
