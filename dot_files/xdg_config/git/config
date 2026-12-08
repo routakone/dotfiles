@@ -1,3 +1,9 @@
+[user]
+	# Another identity for one machine goes to config.local, included below.
+	name = routakone
+	email = 19749055+routakone@users.noreply.github.com
+	signingkey = D47AF080A89B17BA083053B68DFE60B7327D52D6
+
 [commit]
 	gpgSign = true
 	# the diff under the message in the editor
