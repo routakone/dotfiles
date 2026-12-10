@@ -2,7 +2,7 @@
 
 pkgname=myhome
 pkgver=0.5
-pkgrel=16
+pkgrel=17
 pkgdesc='My cli utils'
 url="https://github.com/routakone/dotfiles.git"
 arch=('any')
@@ -47,6 +47,9 @@ depends=(
 
   gdm gnome-shell-extension-appindicator
   pipewire-audio pipewire-pulse pipewire-alsa
+  # gives pipewire its realtime priority; only optional for it, so nothing
+  # else brings it
+  rtkit
   wayland xorg-xwayland
   # SUDO_ASKPASS and SSH_ASKPASS in environment.d and xinitrc
   xaskpass

@@ -1,7 +1,7 @@
 pkgbase = myhome
 	pkgdesc = My cli utils
 	pkgver = 0.5
-	pkgrel = 16
+	pkgrel = 17
 	url = https://github.com/routakone/dotfiles.git
 	install = myhome.install
 	arch = any
@@ -41,6 +41,7 @@ pkgbase = myhome
 	depends = pipewire-audio
 	depends = pipewire-pulse
 	depends = pipewire-alsa
+	depends = rtkit
 	depends = wayland
 	depends = xorg-xwayland
 	depends = xaskpass
