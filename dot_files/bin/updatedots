@@ -19,6 +19,18 @@ pull() {
   git -C "$1" pull --no-rebase --ff-only $verify
 }
 
+# Whether the head of the checkout is signed with the key that the commits of
+# both repositories are signed with. verify-commit alone is content with a
+# signature of any key of the keyring, like those that yay imports for the
+# packages of the AUR. A pull does not take those: it asks for a key that the
+# keyring holds valid.
+fpr=D47AF080A89B17BA083053B68DFE60B7327D52D6
+signed_by_us() {
+  git -C "$1" verify-commit HEAD &&
+    # The line ends with the fingerprint of the primary key
+    git -C "$1" verify-commit --raw HEAD 2>&1 | grep -q "^\[GNUPG:\] VALIDSIG .* $fpr\$"
+}
+
 # init.sh fails when a module does. Neither that nor a failing install.sh may keep
 # the other checkout from updating, so the caller goes on and reports at the end.
 setup() {
@@ -37,8 +49,8 @@ else
   # it for a checkout to pull into, and a pull checks only what it merges.
   rm -rf vim.unverified
   git clone https://github.com/routakone/vimfiles vim.unverified
-  if [ -n "$verify" ] && ! git -C vim.unverified verify-commit HEAD; then
-    echo "updatedots: the head of the cloned vimfiles has no good signature" >&2
+  if [ -n "$verify" ] && ! signed_by_us vim.unverified; then
+    echo "updatedots: the head of the cloned vimfiles has no good signature of the key $fpr" >&2
     exit 1
   fi
   mv vim.unverified vim
